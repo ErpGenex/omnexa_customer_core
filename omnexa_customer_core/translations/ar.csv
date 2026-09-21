@@ -11,42 +11,43 @@ All activities,كل الأنشطة
 All branches,كل الفروع
 ALM,إدارة الأصول والخصوم
 API,واجهة API
+APPROVED,معتمد
 Asset Insurance,تأمين الأصول
-Assigned,بند واجهة
+Assigned,مُسند
 Assigned To,مُسند إلى
 Assigned To Me,المُسند إليّ
-"At least one reference is required: Customer, Lead, or Opportunity.",بند واجهة
+"At least one reference is required: Customer, Lead, or Opportunity.","At least one reference is required: Customer, Lead, or Opportunity."
 Attachments,المرفقات
 Audit,التدقيق
 Balance Sheet,الميزانية العمومية
 Bank Unmatched Statement Lines,بنود كشف بنك غير مطابقة
 Billing,الفوترة
 Billing & collections,الفوترة والتحصيل
-Blacklisted,بند واجهة
+Blacklisted,Blacklisted
 Bookings & registration,الحجوزات والتسجيل
 BOQ,جدول الكميات
 Branch,الفرع
-Branch belongs to another company.,بند واجهة
-Branch does not exist.,بند واجهة
-Breached,بند واجهة
+Branch belongs to another company.,Branch belongs to another company.
+Branch does not exist.,الفرع غير موجود
+Breached,Breached
 Budget & cost control,الميزانية وضبط التكلفة
 Buy,المشتريات
-Call,بند واجهة
+Call,Call
 CAM & recoveries,المصاريف المشتركة والاستردادات
 CAM Budget,ميزانية المصاريف المشتركة
-Campaign,بند واجهة
-Campaign Cost,بند واجهة
-Campaign Name,بند واجهة
-Campaign Owner,بند واجهة
+Campaign,حملة
+Campaign Cost,حملة التكلفة
+Campaign Name,اسم حملة
+Campaign Owner,حملة المالك
 Campaign ROI,عائد الحملة
-Campaign Type,بند واجهة
+Campaign Type,نوع حملة
 Cancel,إلغاء
 Cancelled,ملغى
 Car Rental,تأجير السيارات
 Card Break,قسم
-Case Category,بند واجهة
-Case Owner,بند واجهة
-Category and Details,الفئة و التفاصيل
+Case Category,قضية الفئة
+Case Owner,قضية المالك
+Category and Details,تفاصيل الفئة و
 Channel,قناة
 Chart,مخطط
 Chart of Accounts,دليل الحسابات
@@ -54,8 +55,8 @@ Closed,مغلق
 Commission Accrual,استحقاق العمولات
 Commission Schedule,جدول العمولات
 Company,الشركة
-Company filter is required.,الشركة تصفية is مطلوب .
-Complaint,بند واجهة
+Company filter is required.,الشركة تصفية مطلوب
+Complaint,Complaint
 Completed,مكتمل
 Compliance,امتثال
 Compliance checks complete,اكتملت فحوصات الامتثال
@@ -68,48 +69,48 @@ Construction,المقاولات
 Construction & Engineering,المقاولات والهندسة
 Consumer Finance,التمويل الاستهلاكي
 Contact,جهة اتصال
-Converted,بند واجهة
+Converted,Converted
 Core ERP,ERP الأساسي
 Corporate,مؤسسي
 Cost Center,مركز التكلفة
 Country,الدولة
 Create,إنشاء
-Create or review your first **CRM Interaction Log** record from this workspace.,أنشئ أو راجع أول سجل **CRM — بند واجهة** من مساحة العمل هذه.
-Create or review your first **CRM Lead** record from this workspace.,أنشئ أو راجع أول سجل **CRM — بند واجهة** من مساحة العمل هذه.
+Create or review your first **CRM Interaction Log** record from this workspace.,Create or review your first **CRM Interaction Log** record from this workspace.
+Create or review your first **CRM Lead** record from this workspace.,أنشئ أو راجع أول سجل **إدارة العملاء عميل محتمل** من مساحة العمل هذه.
 Create or review your first **Customer Profile** record from this workspace.,أنشئ أو راجع أول سجل **العميل الملف الشخصي** من مساحة العمل هذه.
 Create or review your first **Omnexa Sales Settings** record from this workspace.,أنشئ أو راجع أول سجل **إعدادات مبيعات Omnexa** من مساحة العمل هذه.
 Create or review your first **User Branch Access** record from this workspace.,أنشئ أو راجع أول سجل **مستخدم الفرع الوصول** من مساحة العمل هذه.
-Creation Date,بند واجهة
+Creation Date,Creation Date
 Credit Engine,محرك الائتمان
-Credit Limit,بند واجهة
+Credit Limit,دائن حد
 Credit Risk,مخاطر الائتمان
 Critical,حرج
 CRM,إدارة العملاء
-CRM Campaign,CRM — بند واجهة
-CRM Campaign Register,سجل CRM — بند واجهة
-CRM Case SLA Compliance,CRM SLA — بند واجهة
-CRM Case Ticket,CRM — بند واجهة
-CRM Case Ticket Register,سجل CRM — بند واجهة
+CRM Campaign,إدارة العملاء حملة
+CRM Campaign Register,سجل إدارة العملاء حملة
+CRM Case SLA Compliance,إدارة العملاء قضية SLA امتثال
+CRM Case Ticket,CRM Case Ticket
+CRM Case Ticket Register,CRM Case Ticket Register
 CRM Customer Revenue,إدارة العملاء العميل الإيراد
-CRM Interaction Log,CRM — بند واجهة
-CRM Interaction Log Register,سجل CRM — بند واجهة
-CRM Lead,CRM — بند واجهة
-CRM Lead Register,سجل CRM — بند واجهة
-CRM Opportunity,CRM — بند واجهة
-CRM Opportunity Register,سجل CRM — بند واجهة
-CRM Pipeline Value,CRM — بند واجهة
+CRM Interaction Log,CRM Interaction Log
+CRM Interaction Log Register,CRM Interaction Log Register
+CRM Lead,إدارة العملاء عميل محتمل
+CRM Lead Register,سجل إدارة العملاء عميل محتمل
+CRM Opportunity,إدارة العملاء فرصة
+CRM Opportunity Register,سجل إدارة العملاء فرصة
+CRM Pipeline Value,إدارة العملاء مسار القيمة
 Cross-module operations,عمليات متكاملة
 Currency,العملة
 Custom Documents,المستندات المخصصة
 Customer,العميل
-Customer Code,العميل الرمز
-Customer Code must be unique per company.,يجب أن العميل الرمز بند واجهة.
-Customer Name,العميل الاسم
+Customer Code,رمز العميل
+Customer Code must be unique per company.,Customer Code must be unique per company.
+Customer Name,اسم العميل
 Customer Profile,العميل الملف الشخصي
 Customer Profile Register,سجل العميل الملف الشخصي
-Customer Type,العميل النوع
+Customer Type,نوع العميل
 Dashboard,لوحة معلومات
-Deal Value,بند واجهة
+Deal Value,Deal Value
 Delete,حذف
 Design & quantities (BOQ),التصميم والكميات (جدول الكميات)
 Desk,المكتب
@@ -120,31 +121,33 @@ Development Project Register,سجل مشاريع التطوير
 Development project register,سجل مشاريع التطوير
 Direction,الاتجاه
 Documents & Integration,المستندات والتكامل
+DRAFT,مسودة
 Draft,مسودة
 Duplicate,نسخ
 E-Invoice,الفاتورة الإلكترونية
 Edit,تعديل
 Education,التعليم
 Email,البريد الإلكتروني
-Email Campaign,بند واجهة
-End Date,النهاية التاريخ
-End Date cannot be before Start Date.,بند واجهة
+Email Campaign,البريد الإلكتروني حملة
+End Date,تاريخ النهاية
+End Date cannot be before Start Date.,النهاية التاريخ لا يمكن يكون قبل بدء التاريخ.
 Engineering Consulting,الاستشارات الهندسية
 Erpgenex Property Mgmt,إدارة العقارات
 Erpgenex Realestate Dev,التطوير العقاري
 Erpgenex Realestate Sales,التسويق العقاري
 ERPGENEX — Core ERP,ERPGENEX — ERP الأساسي
 ERPGENEX — Dashboard,ERPGENEX — لوحة المعلومات
-Escalated,بند واجهة
+Escalated,Escalated
 Escalation Rule,قاعدة تصعيد الإيجار
 Event,حدث
 Executive Dashboard,لوحة المدير التنفيذية
-Expected Closing Date,بند واجهة
-Expected Deal Value,بند واجهة
+Expected Closing Date,Expected Closing Date
+Expected Deal Value,Expected Deal Value
 Explore this workspace,استكشف مساحة العمل
 Factoring,التخصيم
 Field PWA,تطبيق الميدان
 Filters,المرشحات
+Filters Applied,الفلاتر المطبقة
 Finance Control Exceptions,استثناءات الضوابط المالية
 Finance Control Violations,مخالفات الضوابط المالية
 Finance Controls,الضوابط المالية
@@ -152,19 +155,21 @@ Finance Engine,محرك التمويل
 Finance Group,المجموعة المالية
 Finance SoD Blocks,حظر فصل المهام (SoD)
 Finance Workcenter,مركز عمل المالية
-Financial Profile,بند واجهة
+Financial Profile,مالي الملف الشخصي
 Fixed Assets,الأصول الثابتة
-Fleet Manager,بند واجهة
+Fleet Manager,أسطول مدير
 Form,نموذج
 Further,المزيد
-GDPR Consent,بند واجهة
+GDPR Consent,GDPR Consent
 General Ledger,دفتر الأستاذ العام
-Generated Revenue,بند واجهة
-Get started with CRM Interaction Log,CRM — بند واجهة
-Get started with CRM Lead,CRM — بند واجهة
-Get started with Customer Profile,بند واجهة
-Get started with Omnexa Sales Settings,إعدادات Omnexa — بند واجهة
-Get started with User Branch Access,بند واجهة
+Generated at,أُنشئ في
+Generated by,أُنشئ بواسطة
+Generated Revenue,مُنشأ الإيراد
+Get started with CRM Interaction Log,Get started with CRM Interaction Log
+Get started with CRM Lead,ابدأ بـ إدارة العملاء عميل محتمل
+Get started with Customer Profile,ابدأ بـ العميل الملف الشخصي
+Get started with Omnexa Sales Settings,إعدادات ابدأ بـ Omnexa مبيعات
+Get started with User Branch Access,ابدأ بـ مستخدم الفرع الوصول
 GL Account,حساب GL
 Global Defaults,الإعدادات العامة
 Governance,الحوكمة
@@ -182,21 +187,21 @@ IFRS 16 Liability,التزام الإيجار IFRS 16
 In Progress,قيد التنفيذ
 Inactive,غير نشط
 Inbound,وارد
-Individual,بند واجهة
-Industry Segment,بند واجهة
+Individual,Individual
+Industry Segment,صناعة قطعة
 Industry Solutions,حلول القطاعات
-Inquiry,بند واجهة
+Inquiry,Inquiry
 Insights,رؤى وتحليلات
-Interaction Date,بند واجهة
-Interaction Details,بند واجهة
-Interaction Owner,بند واجهة
+Interaction Date,Interaction Date
+Interaction Details,Interaction Details
+Interaction Owner,Interaction Owner
 Inventory & development context,المخزون وسياق التطوير
 Inventory KPI Dashboard,لوحة مؤشرات المخزون
 Inventory KPIs,مؤشرات المخزون
 Inventory Low Stock Items,أصناف منخفضة المخزون
 Inventory Reorder Needed,أصناف تحتاج إعادة طلب
 Inventory Stock Items,أصناف المخزون
-Investigating,بند واجهة
+Investigating,Investigating
 Item,الصنف
 Journal Entry,قيد يومية
 Land & project charter,الأرض وميثاق المشروع
@@ -204,34 +209,34 @@ Land Parcel,قطعة أرض
 Language,اللغة
 Last Month,الشهر الماضي
 Last Week,الأسبوع الماضي
-Lead,بند واجهة
+Lead,عميل محتمل
 Lead acquisition & qualification,اكتساب العملاء وتأهيلهم
-Lead Name,بند واجهة
-Lead Score,بند واجهة
-Lead Score must be between 0 and 100.,يجب أن بند واجهة بند واجهة.
-Lead Source,بند واجهة
-Lead Status,بند واجهة
+Lead Name,اسم عميل محتمل
+Lead Score,عميل محتمل درجة
+Lead Score must be between 0 and 100.,يجب أن عميل محتمل درجة يكون بين 0 و 100.
+Lead Source,عميل محتمل المصدر
+Lead Status,حالة عميل محتمل
 Leasing & occupancy (IFRS 16 / IPSAS rent),التأجير والإشغال (IFRS 16 / IPSAS)
 Leasing Finance,التمويل التأجيري
 Leasing Mandate,تفويض تأجير
-Linked Accounting Customer,بند واجهة
+Linked Accounting Customer,مرتبط المحاسبة العميل
 List,قائمة
 Login,تسجيل الدخول
 Logout,تسجيل الخروج
-Lost,بند واجهة
+Lost,Lost
 Low,منخفض
 Maintenance — service requests,الصيانة — طلبات الخدمة
 Management Agreement,اتفاقية إدارة
 Manual,يدوي
 Manufacturing,التصنيع
-Marketing Manager,بند واجهة
+Marketing Manager,تسويق مدير
 Medium,متوسط
 Menu,القائمة
 Mobile No,الجوال لا
 Mortgage Finance,التمويل العقاري
 My work,عملي
 Name,الاسم
-Negotiation,بند واجهة
+Negotiation,Negotiation
 New,جديد
 None,لا شيء
 Notes,ملاحظات
@@ -239,7 +244,7 @@ Notifications,الإشعارات
 Number Card,بطاقة رقمية
 Occupancy,الإشغال
 Omnexa Accounting Settings,إعدادات محاسبة Omnexa
-Omnexa Customer Core Document Summary,ملخص Omnexa العميل النواة مستند
+Omnexa Customer Core Document Summary,Omnexa العميل Core المستند ملخص
 Omnexa Marketplace Settings,إعدادات سوق Omnexa
 Omnexa Purchase Settings,إعدادات مشتريات Omnexa
 Omnexa Sales Settings,إعدادات مبيعات Omnexa
@@ -249,28 +254,31 @@ Open,مفتوح
 Open report Compliance Exceptions Dashboard,فتح تقرير لوحة استثناءات الامتثال
 Operating Scenarios,سيناريوهات التشغيل
 Operational Risk,المخاطر التشغيلية
-Opportunities,بند واجهة
-Opportunity,بند واجهة
-Opportunity Owner,بند واجهة
-Opportunity Title,بند واجهة
+Opportunities,Opportunities
+Opportunity,فرصة
+Opportunity Owner,فرصة المالك
+Opportunity Title,فرصة العنوان
 Other,أخرى
 Outbound,صادر
-Outstanding,بند واجهة
-Outstanding Balance,بند واجهة
+Outstanding,Outstanding
+Outstanding Balance,Outstanding Balance
 Overdue,متأخر
 Overview,نظرة عامة
 Owner,المالك
 Owner reporting & trust accounting,تقارير الملاك والحسابات الائتمانية
 Owner Statement,كشف حساب المالك
-Partner / Vendor,بند واجهة / بند واجهة
+Page,صفحة
+Partner / Vendor,شريك / مورد
 Payment Entry,سند قبض/صرف
 Payment Plan Item,بند خطة السداد
+PENDING,قيد الانتظار
 Pending,قيد الانتظار
-Performance,بند واجهة
+PENDING_APPROVAL,قيد الموافقة
+Performance,أداء
 Permit Milestone,معلم التصريح
-Pipeline,بند واجهة
-Pipeline Value,بند واجهة
-Planning,بند واجهة
+Pipeline,مسار
+Pipeline Value,مسار القيمة
+Planning,Planning
 Platform & Administration,المنصة والإدارة
 PMC Lease Liability Schedule,جدول التزام الإيجار IFRS 16
 PMC Leasing Mandate,تفويض تأجير
@@ -288,25 +296,25 @@ PMC Rental Contract Register,سجل عقود الإيجار
 Portfolio & asset registry,المحفظة وسجل الأصول
 Posting,ترحيل
 Priority,الأولوية
-Probability,بند واجهة
-Probability %,بند واجهة
-Probability must be between 0 and 100.,يجب أن بند واجهة بند واجهة.
+Probability,Probability
+Probability %,Probability %
+Probability must be between 0 and 100.,Probability must be between 0 and 100.
 Profile,الملف الشخصي
 Profit and Loss,الأرباح والخسائر
 Project EV,القيمة المكتسبة للمشروع
 Projects & Services,المشاريع والخدمات
 Projects PM,إدارة المشاريع
-Promotion,بند واجهة
+Promotion,ترقية
 Property,عقار
 Property Management,إدارة العقارات
 Property Sales Booking Register,سجل حجوزات البيع
 Property Sales Lead,عميل مبيعات عقارية
 Proposal,مقترح
-Prospect,بند واجهة
+Prospect,Prospect
 Purchase Invoice,فاتورة شراء
 Purchase Register,سجل المشتريات
-Qualification,بند واجهة
-Qualified,بند واجهة
+Qualification,مؤهل
+Qualified,Qualified
 RE BOQ,جدول كميات التطوير
 RE Development,التطوير العقاري
 RE Handover Package,حزمة التسليم
@@ -321,13 +329,14 @@ Real Estate,العقارات
 Reference,المرجع
 Referral,التحويل
 Refresh,تحديث
-Related Party,بند واجهة
+REJECTED,مرفوض
+Related Party,Related Party
 Reload,إعادة تحميل
 Rent Aging,أعمار الإيجارات
 Rent billing register,سجل فوترة الإيجار
 Rent Billing Run,تشغيل فوترة الإيجار
 Rent Roll,سجل الإيجارات
-Rental Agent,بند واجهة
+Rental Agent,تأجير وكيل
 Rental Contract,عقد إيجار
 Rental contract register,سجل عقود الإيجار
 Report,تقرير
@@ -339,8 +348,8 @@ Restaurant,المطاعم
 "Return here for shortcuts, charts, and lists for **Audit & Compliance**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **التدقيق والامتثال**.
 "Return here for shortcuts, charts, and lists for **Core ERP**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **ERP الأساسي**.
 "Return here for shortcuts, charts, and lists for **CRM**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **إدارة العملاء**.
-Risk Score,بند واجهة
-Risk Score must be between 0 and 100.,يجب أن بند واجهة بند واجهة.
+Risk Score,مخاطر درجة
+Risk Score must be between 0 and 100.,يجب أن مخاطر درجة يكون بين 0 و 100.
 ROI %,ROI%
 Sales Booking,حجز بيع
 Sales booking register,سجل حجوزات البيع
@@ -348,27 +357,27 @@ Sales Commission Accrual,استحقاق عمولات المبيعات
 Sales Commission Schedule,جدول عمولات المبيعات
 Sales Invoice,فاتورة مبيعات
 Sales Lead,عميل محتمل
-Sales Manager,بند واجهة
+Sales Manager,مبيعات مدير
 Sales Portal,بوابة المبيعات
 Sales Register,سجل المبيعات
-Sales User,بند واجهة
+Sales User,مبيعات مستخدم
 Save,حفظ
-Scoring and Value,بند واجهة
+Scoring and Value,Scoring and Value
 Search or type a command,ابحث أو اكتب أمرًا
 Search or type a command ({0}),ابحث أو اكتب أمرًا ({0})
 Sell,المبيعات
-Service Request,بند واجهة
+Service Request,خدمة طلب
 Services,الخدمات
 Settings,الإعدادات
 Shortcut,اختصار
-SLA Breached,SLA — بند واجهة
+SLA Breached,SLA Breached
 SLA Compliance %,SLA امتثال %
-SLA Due Date,SLA — بند واجهة
+SLA Due Date,تاريخ SLA مستحق
 SME Microfinance,التمويل متناهي الصغر
 SME Retail Finance,تمويل المنشآت والتجزئة
 SMS,رسالة نصية
-SMS Campaign,SMS — بند واجهة
-Stage,بند واجهة
+SMS Campaign,رسالة نصية حملة
+Stage,المرحلة
 Start Date,تاريخ البدء
 Status,الحالة
 Stock,المخزون
@@ -376,26 +385,28 @@ Subcontract,مقاول باطن
 Subject,الموضوع
 Submit,إرسال
 Supplier,المورد
-Support Manager,بند واجهة
+Support Manager,مساندة مدير
 Support User,مساندة مستخدم
 Supporting Attachment,مرفق داعم
 System Manager,مدير النظام
-Target Audience Size,بند واجهة
+Target Audience Size,Target Audience Size
 Task List,قائمة المهام
-Tax ID,ID — بند واجهة
-Technical,بند واجهة
+Tax ID,ضريبة المعرّف
+Technical,Technical
+Tenant (Customer),المستأجر (العميل)
 This Month,هذا الشهر
 This Week,هذا الأسبوع
 Timezone,المنطقة الزمنية
 Title,العنوان
 Today,اليوم
 ToDo,مهمة
-Total Cases,بند واجهة
+Total,الإجمالي
+Total Cases,الإجمالي قضايا
 Total Revenue,الإجمالي الإيراد
 Tourism,السياحة
 Trading,التجارة
 Trading & Manufacturing,التجارة والتصنيع
-Triage and SLA,SLA — بند واجهة
+Triage and SLA,Triage and SLA
 Trial Balance,ميزان المراجعة
 Unit,وحدة
 Unit Inventory,مخزون الوحدات
@@ -405,11 +416,13 @@ Unit Reservation,حجز وحدة
 Unit Reservation Register,سجل حجز الوحدات
 Update,تحديث
 Vehicle Finance,تمويل المركبات
+Verify,تحقق
 Warehouse,المستودع
-Web,بند واجهة
-Web Chat,بند واجهة
-WhatsApp,بند واجهة
-Won,بند واجهة
+Web,Web
+Web Chat,Web Chat
+WhatsApp,Whats App
+Won,Won
+Working paper — not a statutory audit opinion,ورقة عمل — ليست رأي تدقيق قانوني
 Workspace,مساحة العمل
 Workspaces,مساحات العمل
 Yesterday,أمس
