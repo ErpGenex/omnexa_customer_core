@@ -1,0 +1,207 @@
+{
+	"actions": [],
+	"allow_rename": 1,
+	"autoname": "naming_series:",
+	"naming_series": "CUST-SCH-.YYYY.-.#####",
+	"creation": "2026-12-05 00:00:00",
+	"doctype": "DocType",
+	"engine": "InnoDB",
+	"field_order": [
+		"naming_series",
+		"company",
+		"branch",
+		"activity",
+		"customer",
+		"schedule_section",
+		"schedule_date",
+		"start_time",
+		"end_time",
+		"slot_start",
+		"slot_end",
+		"schedule_type",
+		"status",
+		"logistics_section",
+		"location",
+		"resource",
+		"linkage_section",
+		"linked_doctype",
+		"linked_document",
+		"notes"
+	],
+	"fields": [
+		{
+			"fieldname": "naming_series",
+			"fieldtype": "Select",
+			"label": "Series",
+			"options": "CUST-SCH-.YYYY.-.#####",
+			"default": "CUST-SCH-.YYYY.-.#####",
+			"hidden": 1,
+			"set_only_once": 1
+		},
+		{
+			"fieldname": "company",
+			"fieldtype": "Link",
+			"label": "Company",
+			"options": "Company",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "branch",
+			"fieldtype": "Link",
+			"label": "Branch",
+			"options": "Branch"
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity",
+			"reqd": 1,
+			"in_list_view": 1,
+			"description": "Owning activity — this schedule is independent per activity (IS-1)."
+		},
+		{
+			"fieldname": "customer",
+			"fieldtype": "Link",
+			"label": "Customer",
+			"options": "Customer",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "schedule_section",
+			"fieldtype": "Section Break",
+			"label": "Schedule"
+		},
+		{
+			"fieldname": "schedule_date",
+			"fieldtype": "Date",
+			"label": "Schedule Date",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "start_time",
+			"fieldtype": "Time",
+			"label": "Start Time",
+			"reqd": 1
+		},
+		{
+			"fieldname": "end_time",
+			"fieldtype": "Time",
+			"label": "End Time",
+			"reqd": 1
+		},
+		{
+			"fieldname": "slot_start",
+			"fieldtype": "Datetime",
+			"label": "Slot Start",
+			"read_only": 1,
+			"description": "Computed slot start (date + start_time) for conflict detection."
+		},
+		{
+			"fieldname": "slot_end",
+			"fieldtype": "Datetime",
+			"label": "Slot End",
+			"read_only": 1
+		},
+		{
+			"fieldname": "schedule_type",
+			"fieldtype": "Select",
+			"label": "Schedule Type",
+			"options": "\nBooking\nDelivery\nService\nConsultation\nSite Visit\nOther",
+			"default": "Booking",
+			"reqd": 1
+		},
+		{
+			"fieldname": "status",
+			"fieldtype": "Select",
+			"label": "Status",
+			"options": "\nRequested\nConfirmed\nIn Progress\nCompleted\nCancelled\nNo Show",
+			"default": "Requested",
+			"reqd": 1,
+			"in_list_view": 1
+		},
+		{
+			"fieldname": "logistics_section",
+			"fieldtype": "Section Break",
+			"label": "Logistics"
+		},
+		{
+			"fieldname": "location",
+			"fieldtype": "Data",
+			"label": "Location"
+		},
+		{
+			"fieldname": "resource",
+			"fieldtype": "Data",
+			"label": "Resource",
+			"description": "Vehicle, technician, room, or other bookable resource."
+		},
+		{
+			"fieldname": "linkage_section",
+			"fieldtype": "Section Break",
+			"label": "Linkage"
+		},
+		{
+			"fieldname": "linked_doctype",
+			"fieldtype": "Link",
+			"label": "Linked DocType",
+			"options": "DocType"
+		},
+		{
+			"fieldname": "linked_document",
+			"fieldtype": "Dynamic Link",
+			"label": "Linked Document",
+			"options": "linked_doctype"
+		},
+		{
+			"fieldname": "notes",
+			"fieldtype": "Small Text",
+			"label": "Notes"
+		}
+	],
+	"grid_page_length": 50,
+	"index_web_pages_for_search": 1,
+	"links": [],
+	"modified": "2026-12-05 00:00:00",
+	"modified_by": "Administrator",
+	"module": "Omnexa Customer Core",
+	"name": "Customer Schedule",
+	"owner": "Administrator",
+	"permissions": [
+		{
+			"create": 1,
+			"delete": 1,
+			"email": 1,
+			"export": 1,
+			"print": 1,
+			"read": 1,
+			"report": 1,
+			"role": "System Manager",
+			"share": 1,
+			"write": 1
+		},
+		{
+			"create": 1,
+			"read": 1,
+			"report": 1,
+			"role": "Sales User"
+		},
+		{
+			"create": 1,
+			"read": 1,
+			"report": 1,
+			"role": "Sales Manager"
+		},
+		{
+			"read": 1,
+			"role": "Accounts User"
+		}
+	],
+	"sort_field": "modified",
+	"sort_order": "DESC",
+	"states": [],
+	"track_changes": 1
+}
