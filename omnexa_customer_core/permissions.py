@@ -23,7 +23,7 @@ def _get_query_for_table(table: str, user=None):
 	if not allowed:
 		return "1=0"
 	quoted = ", ".join([frappe.db.escape(v) for v in allowed])
-	return f"(`tab{table}`.branch in ({quoted}) or `tab{table}`.branch is null or `tab{table}`.branch = '')"
+	return f"(`tab{table}`.`branch` in ({quoted}) or `tab{table}`.`branch` is null or `tab{table}`.`branch` = '')"
 
 
 def customer_profile_query_conditions(user=None):
