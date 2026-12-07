@@ -160,7 +160,16 @@ doc_events = {
 	},
 	"CRM Campaign": {
 		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
-		"validate": "omnexa_customer_core.permissions.enforce_branch_access_for_doc"}
+		"validate": "omnexa_customer_core.permissions.enforce_branch_access_for_doc"},
+	# Universal Party registry — every new counterparty gets a Party envelope.
+	"Customer": {"after_insert": "omnexa_customer_core.party_api.auto_party_envelope"},
+	"Supplier": {"after_insert": "omnexa_customer_core.party_api.auto_party_envelope"},
+	"Employee": {"after_insert": "omnexa_customer_core.party_api.auto_party_envelope"},
+	"Healthcare Patient": {"after_insert": "omnexa_customer_core.party_api.auto_party_envelope"},
+	"Education Student": {"after_insert": "omnexa_customer_core.party_api.auto_party_envelope"},
+	"Nursery Student": {"after_insert": "omnexa_customer_core.party_api.auto_party_envelope"},
+	"Company Partner": {"after_insert": "omnexa_customer_core.party_api.auto_party_envelope"},
+	"Legal Client": {"after_insert": "omnexa_customer_core.party_api.auto_party_envelope"}
 	}
 
 # Scheduled Tasks

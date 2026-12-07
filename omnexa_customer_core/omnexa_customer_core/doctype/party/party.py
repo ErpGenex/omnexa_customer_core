@@ -1,0 +1,59 @@
+# Copyright (c) 2026, Omnexa and contributors
+# License: MIT
+
+import frappe
+from frappe.model.document import Document
+
+#: Operational master link field → (DocType, Arabic label for errors)
+MASTER_LINKS = {
+	"customer": ("Customer", "عميل"),
+	"supplier": ("Supplier", "مورد"),
+	"employee": ("Employee", "موظف"),
+	"healthcare_patient": ("Healthcare Patient", "مريض"),
+	"education_student": ("Education Student", "طالب"),
+	"nursery_student": ("Nursery Student", "طالب روضة"),
+	"company_partner": ("Company Partner", "شريك"),
+	"legal_client": ("Legal Client", "عميل قانوني"),
+}
+
+
+class Party(Document):
+	def validate(self):
+		self._validate_links()
+		self._validate_classifications()
+		self._sync_display_name()
+		self._sync_master_party_links()
+
+	def _validate_links(self):
+		for field, (doctype, label) in MASTER_LINKS.items():
+			val = (self.get(field) or "").strip()
+			if val and not frappe.db.exists(doctype, val):
+				frappe.throw(f"{label} '{val}' غير موجود / not found")
+
+	def _validate_classifications(self):
+		seen_primary = False
+		for row in self.classifications or []:
+			if row.is_primary:
+				if seen_primary:
+					frappe.throw("Only one primary classification is allowed")
+				seen_primary = True
+			if row.valid_from and row.valid_to and row.valid_to < row.valid_from:
+				frappe.throw(f"Invalid validity range on classification {row.category}")
+
+	def _sync_display_name(self):
+		name_ar = (self.party_name_ar or "").strip()
+		name_en = (self.party_name_en or "").strip()
+		self.display_name = name_ar or name_en or self.name
+
+	def _sync_master_party_links(self):
+		"""Keep the reverse ``party`` link on operational masters in sync."""
+		for field, (doctype, _label) in MASTER_LINKS.items():
+			master_name = (self.get(field) or "").strip()
+			if not master_name or not frappe.db.exists(doctype, master_name):
+				continue
+			meta = frappe.get_meta(doctype)
+			if not meta.has_field("party"):
+				continue
+			current = frappe.db.get_value(doctype, master_name, "party")
+			if current != self.name:
+				frappe.db.set_value(doctype, master_name, "party", self.name, update_modified=False)

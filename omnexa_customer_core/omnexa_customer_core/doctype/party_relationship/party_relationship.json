@@ -1,0 +1,35 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "related_party",
+  "relationship_type",
+  "valid_from",
+  "valid_to",
+  "status",
+  "notes"
+ ],
+ "fields": [
+  {"fieldname": "related_party", "fieldtype": "Link", "in_list_view": 1, "label": "Related Party", "options": "Party", "reqd": 1},
+  {"fieldname": "relationship_type", "fieldtype": "Select", "in_list_view": 1, "label": "Relationship Type", "options": "Parent/Child\nCompany/Contact Person\nCustomer/Representative\nGuardian/Student\nPatient/Guardian\nContractor/Subcontractor\nOwner/Project\nPartner/Company\nEmployee/Organization\nOther", "reqd": 1},
+  {"fieldname": "valid_from", "fieldtype": "Date", "label": "Valid From"},
+  {"fieldname": "valid_to", "fieldtype": "Date", "label": "Valid To"},
+  {"fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "Active\nInactive\nEnded", "default": "Active"},
+  {"fieldname": "notes", "fieldtype": "Small Text", "label": "Notes"}
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-07 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Customer Core",
+ "name": "Party Relationship",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

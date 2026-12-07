@@ -94,6 +94,27 @@
    "type": "Link"
   },
   {
+   "label": "🌐 Party Registry",
+   "type": "Card Break",
+   "name": "party_registry_cb"
+  },
+  {
+   "link_to": "Party",
+   "link_type": "DocType",
+   "type": "Link",
+   "label": "Party",
+   "name": "party_link",
+   "onboard": 1
+  },
+  {
+   "link_to": "Party Category",
+   "link_type": "DocType",
+   "type": "Link",
+   "label": "Party Category",
+   "name": "party_category_link",
+   "onboard": 1
+  },
+  {
    "hidden": 0,
    "icon": "es-line-zap",
    "is_query_report": 0,
@@ -336,6 +357,16 @@
  "roles": [],
  "sequence_id": 8.0,
  "shortcuts": [
+  {
+   "label": "Party",
+   "type": "DocType",
+   "link_to": "Party",
+   "doc_view": "List",
+   "color": "Grey",
+   "stats_filter": null,
+   "icon": "",
+   "url": "/app/party"
+  },
   {
    "color": "Cyan",
    "doc_view": "List",

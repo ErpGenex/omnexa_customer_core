@@ -4,3 +4,5 @@
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+omnexa_customer_core.patches.seed_party_categories
+omnexa_customer_core.patches.backfill_party_envelopes
