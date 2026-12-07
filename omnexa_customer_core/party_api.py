@@ -356,3 +356,43 @@ def sync_party_link(doc, method=None) -> None:
 			party = frappe.db.get_value("Customer", cust, "party")
 	if party:
 		doc.party = party
+
+
+# ---------------------------------------------------------------------------
+# Party dashboard aggregates
+# ---------------------------------------------------------------------------
+
+@frappe.whitelist()
+def get_party_dashboard() -> dict:
+	"""Aggregate KPIs for the unified Party registry dashboard."""
+	_check_read()
+	out = {"totals": {}, "by_type": {}, "by_status": {}, "by_activity": {},
+		   "linked_masters": {}, "industry_profiles": {}}
+	out["totals"]["parties"] = frappe.db.count(PARTY_DOCTYPE)
+	for row in frappe.get_all(PARTY_DOCTYPE, fields=["party_type", "count(*) as c"],
+							  group_by="party_type"):
+		out["by_type"][row.party_type or "—"] = row.c
+	for row in frappe.get_all(PARTY_DOCTYPE, fields=["status", "count(*) as c"],
+							  group_by="status"):
+		out["by_status"][row.status or "—"] = row.c
+	try:
+		for row in frappe.get_all(PARTY_DOCTYPE, fields=["activity", "count(*) as c"],
+								  filters={"activity": ["is", "set"]},
+								  group_by="activity", order_by="c desc",
+								  limit_page_length=10):
+			out["by_activity"][row.activity] = row.c
+	except Exception:
+		pass
+	for field, (dt, _label) in MASTER_LINKS.items():
+		try:
+			out["linked_masters"][dt] = frappe.db.sql(
+				f"SELECT COUNT(*) FROM `tabParty` WHERE `{field}` IS NOT NULL AND `{field}` != ''")[0][0]
+		except Exception:
+			out["linked_masters"][dt] = 0
+	for dt in INDUSTRY_PROFILE_DOCTYPES:
+		try:
+			if frappe.db.exists("DocType", dt):
+				out["industry_profiles"][dt] = frappe.db.count(dt)
+		except Exception:
+			continue
+	return out
