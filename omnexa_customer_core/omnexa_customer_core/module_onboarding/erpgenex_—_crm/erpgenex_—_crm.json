@@ -13,23 +13,23 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-07 21:39:19.797033",
+ "modified": "2026-12-07 21:52:08.927429",
  "modified_by": "Administrator",
  "module": "Omnexa Customer Core",
  "name": "ERPGENEX \u2014 CRM",
  "owner": "Administrator",
  "steps": [
   {
-   "step": "ERPGENEX-WS-crm-01-omnexa_sales_settings"
+   "step": "ERPGENEX-WS-crm-01-party"
   },
   {
-   "step": "ERPGENEX-WS-crm-02-user_branch_access"
+   "step": "ERPGENEX-WS-crm-02-omnexa_sales_settings"
   },
   {
-   "step": "ERPGENEX-WS-crm-03-customer_profile"
+   "step": "ERPGENEX-WS-crm-03-user_branch_access"
   },
   {
-   "step": "ERPGENEX-WS-crm-04-crm_interaction_log"
+   "step": "ERPGENEX-WS-crm-04-customer_profile"
   },
   {
    "step": "ERPGENEX-WS-crm-home"

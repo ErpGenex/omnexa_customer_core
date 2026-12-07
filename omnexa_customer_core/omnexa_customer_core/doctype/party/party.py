@@ -16,6 +16,21 @@ MASTER_LINKS = {
 	"legal_client": ("Legal Client", "عميل قانوني"),
 }
 
+INDUSTRY_PROFILE_DOCTYPES = [
+	"Contractor Profile",
+	"Subcontractor Profile",
+	"Consultant Profile",
+	"Project Owner Profile",
+	"Farmer Profile",
+	"Crop Grower Profile",
+	"Livestock Owner Profile",
+	"Wholesale Customer Profile",
+	"Retail Customer Profile",
+	"Distributor Profile",
+	"Service Customer Profile",
+	"Subscription Profile",
+]
+
 
 class Party(Document):
 	def validate(self):

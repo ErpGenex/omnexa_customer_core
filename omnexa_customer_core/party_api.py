@@ -14,7 +14,10 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
-from omnexa_customer_core.omnexa_customer_core.doctype.party.party import MASTER_LINKS
+from omnexa_customer_core.omnexa_customer_core.doctype.party.party import (
+	INDUSTRY_PROFILE_DOCTYPES,
+	MASTER_LINKS,
+)
 
 PARTY_DOCTYPE = "Party"
 
@@ -231,7 +234,7 @@ def get_party_360(party: str) -> dict:
 	for field, (dt, label) in MASTER_LINKS.items():
 		val = doc.get(field)
 		if val:
-			linked[field] = {"doctype": dt, "name": val}
+			linked[field] = {"doctype": dt, "name": val, "label": label}
 	# inbound links: masters pointing at this party
 	inbound = {}
 	for dt in set(dt for dt, _ in MASTER_LINKS.values()):
@@ -242,10 +245,21 @@ def get_party_360(party: str) -> dict:
 					inbound[dt] = [r.name for r in rows]
 		except Exception:
 			continue
+	# industry profiles attached to this party
+	profiles = []
+	for dt in INDUSTRY_PROFILE_DOCTYPES:
+		try:
+			if frappe.db.exists("DocType", dt):
+				for r in frappe.get_all(dt, filters={"party": party},
+										 fields=["name"], limit_page_length=10):
+					profiles.append({"doctype": dt, "name": r.name})
+		except Exception:
+			continue
 	return {
 		"party": doc.as_dict(),
 		"linked_masters": linked,
 		"inbound_links": inbound,
+		"inbound_profiles": profiles,
 		"classifications": _party_classifications(party),
 	}
 

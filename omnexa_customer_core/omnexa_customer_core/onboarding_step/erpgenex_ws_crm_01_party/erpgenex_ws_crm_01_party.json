@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-12-07 21:52:08.895068",
+ "description": "Create or review your first **Party** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-07 21:52:08.895068",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-crm-01-party",
+ "owner": "Administrator",
+ "reference_document": "Party",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Party",
+ "validate_action": 1
+}
