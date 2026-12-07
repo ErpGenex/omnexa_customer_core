@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_party",
+  "party",
+  "linked_customer",
+  "linked_supplier",
+  "company",
+  "activity",
+  "branch",
+  "tab_break_details",
+  "trade_license_no",
+  "warehouse_locations",
+  "monthly_purchase_volume",
+  "distribution_territory",
+  "tab_break_status",
+  "status",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_party",
+   "fieldtype": "Tab Break",
+   "label": "Party & Links"
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Link",
+   "label": "Party",
+   "options": "Party",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "linked_customer",
+   "fieldtype": "Link",
+   "label": "Linked Customer",
+   "options": "Customer",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "linked_supplier",
+   "fieldtype": "Link",
+   "label": "Linked Supplier",
+   "options": "Supplier",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_details",
+   "fieldtype": "Tab Break",
+   "label": "Trade Details"
+  },
+  {
+   "fieldname": "trade_license_no",
+   "fieldtype": "Data",
+   "label": "Trade License No",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "warehouse_locations",
+   "fieldtype": "Int",
+   "label": "Warehouse Locations"
+  },
+  {
+   "fieldname": "monthly_purchase_volume",
+   "fieldtype": "Float",
+   "label": "Monthly Purchase Volume"
+  },
+  {
+   "fieldname": "distribution_territory",
+   "fieldtype": "Data",
+   "label": "Distribution Territory"
+  },
+  {
+   "fieldname": "tab_break_status",
+   "fieldtype": "Tab Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nInactive\nSuspended",
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Customer Core",
+ "name": "Wholesale Customer Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:WSP-{YYYY}-{#####}"
+}
