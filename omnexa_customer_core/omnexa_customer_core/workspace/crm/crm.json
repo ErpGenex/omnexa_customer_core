@@ -84,6 +84,28 @@
   },
   {
    "hidden": 0,
+   "icon": "es-line-arrow-right",
+   "is_query_report": 0,
+   "label": "Customer Follow Up",
+   "link_count": 0,
+   "link_to": "Customer Follow Up",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "icon": "es-line-star",
+   "is_query_report": 0,
+   "label": "Customer Feedback",
+   "link_count": 0,
+   "link_to": "Customer Feedback",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
    "icon": "es-line-table-view",
    "is_query_report": 0,
    "label": "CRM Interaction Log",

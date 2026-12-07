@@ -140,7 +140,21 @@ permission_query_conditions = {
 doc_events = {
 	"Customer Profile": {
 		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
-		"validate": "omnexa_customer_core.permissions.enforce_branch_access_for_doc"
+		"validate": [
+			"omnexa_customer_core.permissions.enforce_branch_access_for_doc",
+			"omnexa_customer_core.party_api.sync_party_link"]
+	},
+	"Customer Follow Up": {
+		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
+		"validate": [
+			"omnexa_customer_core.permissions.enforce_branch_access_for_doc",
+			"omnexa_customer_core.party_api.sync_party_link"]
+	},
+	"Customer Feedback": {
+		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
+		"validate": [
+			"omnexa_customer_core.permissions.enforce_branch_access_for_doc",
+			"omnexa_customer_core.party_api.sync_party_link"]
 	},
 	"CRM Lead": {
 		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",

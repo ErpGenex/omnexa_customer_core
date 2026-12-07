@@ -318,3 +318,27 @@ def _ensure_party_for_master(master_doctype: str, master_name: str, check: bool 
 def sync_master_to_party(master_doctype: str, master_name: str) -> dict:
 	"""Ensure a Party envelope exists for an operational master and is linked."""
 	return _ensure_party_for_master(master_doctype, master_name, check=True)
+
+
+def sync_party_link(doc, method=None) -> None:
+	"""doc_events ``validate`` — fill ``party`` on customer-facing doctypes.
+
+	Resolution order: the doc's own ``party`` → ``customer_profile.party`` →
+	``customer_profile.linked_customer`` → Customer.party → ``linked_customer``.
+	"""
+	if doc.get("party"):
+		return
+	party = None
+	profile = doc.get("customer_profile")
+	if profile and frappe.db.exists("Customer Profile", profile):
+		party = frappe.db.get_value("Customer Profile", profile, "party")
+		if not party:
+			cust = frappe.db.get_value("Customer Profile", profile, "linked_customer")
+			if cust:
+				party = frappe.db.get_value("Customer", cust, "party")
+	if not party:
+		cust = doc.get("linked_customer")
+		if cust:
+			party = frappe.db.get_value("Customer", cust, "party")
+	if party:
+		doc.party = party
