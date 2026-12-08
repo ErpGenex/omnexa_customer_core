@@ -24,7 +24,7 @@
  "doctype": "Workspace",
  "for_user": "",
  "hide_custom": 0,
- "icon": "users",
+ "icon": "crm",
  "idx": 0,
  "is_hidden": 0,
  "label": "CRM",
@@ -204,7 +204,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-07 22:32:43.719903",
+ "modified": "2026-12-09 00:18:46.707454",
  "modified_by": "Administrator",
  "module": "Omnexa Customer Core",
  "name": "CRM",
