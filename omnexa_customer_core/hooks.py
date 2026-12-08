@@ -26,7 +26,7 @@ add_to_apps_screen = [
 # include js, css files in header of desk.html
 # app_include_css = "/assets/omnexa_customer_core/css/omnexa_customer_core.css"
 app_include_js = [
-	"/assets/omnexa_customer_core/js/party_master_links.js?v=20261208",
+	"/assets/omnexa_customer_core/js/party_master_links.js?v=20261213b",
 ]
 
 # include js, css files in header of web template
@@ -140,6 +140,9 @@ permission_query_conditions = {
 # Hook on document methods and events
 
 doc_events = {
+	"Party": {
+		"before_validate": "omnexa_core.omnexa_core.user_context.apply_client_org_defaults",
+	},
 	"Customer Profile": {
 		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
 		"validate": [

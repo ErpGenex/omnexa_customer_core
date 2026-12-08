@@ -58,4 +58,40 @@
 		refresh(frm) { window.erpPartyApplyMasterVisibility(frm); },
 		activity(frm) { window.erpPartyApplyMasterVisibility(frm); },
 	});
+
+	// Patient must only appear inside Healthcare activity scope — never on
+	// generic accounting screens. Hide-only: depends_on still governs show.
+	const PATIENT_LINK_FIELDS = {
+		"Sales Invoice": ["healthcare_patient"],
+		"Purchase Invoice": ["healthcare_patient"],
+	};
+
+	function isHealthcareActivity(activity) {
+		if (!activity) return Promise.resolve(false);
+		return activitySlug(activity).then((slug) => slug === "omnexa_healthcare");
+	}
+
+	window.erpHidePatientOutsideHealthcare = function (frm) {
+		const fields = PATIENT_LINK_FIELDS[frm.doctype];
+		if (!fields || !frm.fields_dict) return;
+		const activity = (frm.doc.activity || "").trim() || scopeActivity();
+		isHealthcareActivity(activity).then((ok) => {
+			if (ok) return; // healthcare scope — leave depends_on behaviour
+			fields.forEach((fn) => {
+				if (!frm.fields_dict[fn]) return;
+				frm.set_df_property(fn, "hidden", 1);
+				frm.set_df_property(fn, "read_only", 1);
+				const c = frm.fields_dict[fn];
+				if (c && c.$wrapper) c.$wrapper.hide();
+			});
+		});
+	};
+
+	Object.keys(PATIENT_LINK_FIELDS).forEach((dt) => {
+		frappe.ui.form.on(dt, {
+			refresh(frm) { window.erpHidePatientOutsideHealthcare(frm); },
+			activity(frm) { window.erpHidePatientOutsideHealthcare(frm); },
+			party_kind(frm) { window.erpHidePatientOutsideHealthcare(frm); },
+		});
+	});
 })();
