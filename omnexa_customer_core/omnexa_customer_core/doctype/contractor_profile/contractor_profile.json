@@ -22,6 +22,24 @@
   "max_project_value",
   "main_trade",
   "safety_certified",
+  "contact_section",
+  "contact_name",
+  "contact_email",
+  "contact_phone",
+  "website",
+  "col_contact",
+  "additional_trades",
+  "years_in_business",
+  "documents_section",
+  "compliance_documents",
+  "approval_section",
+  "approval_status",
+  "approved_by",
+  "approved_on",
+  "rejection_reason",
+  "col_approval",
+  "last_performance_rating",
+  "performance_notes",
   "tab_break_status",
   "status",
   "notes"
@@ -151,6 +169,101 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "contact_section",
+   "fieldtype": "Section Break",
+   "label": "Primary Contact"
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "label": "Contact Name"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone"
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website"
+  },
+  {
+   "fieldname": "col_contact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "additional_trades",
+   "fieldtype": "Small Text",
+   "label": "Additional Trades / Specialties"
+  },
+  {
+   "fieldname": "years_in_business",
+   "fieldtype": "Int",
+   "label": "Years in Business"
+  },
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Compliance Documents"
+  },
+  {
+   "fieldname": "compliance_documents",
+   "fieldtype": "Table",
+   "label": "Compliance Documents",
+   "options": "Profile Compliance Document"
+  },
+  {
+   "fieldname": "approval_section",
+   "fieldtype": "Section Break",
+   "label": "Approval & Compliance"
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "label": "Approval Status",
+   "options": "Draft\nPending Approval\nApproved\nRejected\nSuspended\nBlacklisted",
+   "default": "Draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User"
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Date",
+   "label": "Approved On"
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection / Suspension Reason"
+  },
+  {
+   "fieldname": "col_approval",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_performance_rating",
+   "fieldtype": "Select",
+   "label": "Last Performance Rating",
+   "options": "\nExcellent\nGood\nAverage\nPoor"
+  },
+  {
+   "fieldname": "performance_notes",
+   "fieldtype": "Small Text",
+   "label": "Performance Notes"
   }
  ],
  "index_web_pages_for_search": 1,
