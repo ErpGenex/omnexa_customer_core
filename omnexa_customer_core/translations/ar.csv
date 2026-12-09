@@ -1,36 +1,63 @@
+1,1
+2,2
+3,3
+4,4
+5,5
+Academic student master (education activity only).,Academic student master (education activity only).
 Accounting,المحاسبة
+Accounts Manager,حسابات مدير
 Accounts Payable,الذمم الدائنة
 Accounts Receivable,الذمم المدينة
+Accounts User,حسابات مستخدم
 Actions,إجراءات
 Active,نشط
+Activity,النشاط
+Address,العنوان
+Address & Contact,العنوان و جهة اتصال
+Addresses,العناوين
 Administrator,المسؤول
+Advanced,متقدم
 Agriculture,الزراعة
+Agriculture Details,تفاصيل الزراعة
 AI & Intelligence,الذكاء الاصطناعي والتحليلات
 All,الكل
 All activities,كل الأنشطة
 All branches,كل الفروع
 ALM,إدارة الأصول والخصوم
+Annual,سنوي
 API,واجهة API
 APPROVED,معتمد
+Aquaculture,Aquaculture
+Arabic,العربية
 Asset Insurance,تأمين الأصول
 Assigned,مُسند
 Assigned To,مُسند إلى
 Assigned To Me,المُسند إليّ
-"At least one reference is required: Customer, Lead, or Opportunity.","At least one reference is required: Customer, Lead, or Opportunity."
+"At least one reference is required: Customer, Lead, or Opportunity.","في أقل واحد مرجع هو مطلوب: العميل, عميل محتمل, أو فرصة."
 Attachments,المرفقات
 Audit,التدقيق
+Auto Renew,آلي تجديد
 Balance Sheet,الميزانية العمومية
 Bank Unmatched Statement Lines,بنود كشف بنك غير مطابقة
+Basic,أساسي
+Basic Information,معلومات أساسية
+Beef,Beef
 Billing,الفوترة
 Billing & collections,الفوترة والتحصيل
+Billing Cycle,دورة الفوترة
+Biosecurity Level,Biosecurity Level
 Blacklisted,Blacklisted
+Booking,حجز
 Bookings & registration,الحجوزات والتسجيل
 BOQ,جدول الكميات
 Branch,الفرع
-Branch belongs to another company.,Branch belongs to another company.
+Branch belongs to another company.,الفرع ينتمي إلى آخر الشركة.
 Branch does not exist.,الفرع غير موجود
+Branch must belong to the same company.,يجب أن الفرع ينتمي إلى نفس شركة.
 Breached,Breached
+Bronze,برونزي
 Budget & cost control,الميزانية وضبط التكلفة
+Building,مبنى
 Buy,المشتريات
 Call,Call
 CAM & recoveries,المصاريف المشتركة والاستردادات
@@ -47,16 +74,28 @@ Car Rental,تأجير السيارات
 Card Break,قسم
 Case Category,قضية الفئة
 Case Owner,قضية المالك
+Category,الفئة
 Category and Details,تفاصيل الفئة و
 Channel,قناة
 Chart,مخطط
 Chart of Accounts,دليل الحسابات
+City,المدينة
+Classification & Relationships,Classification & Relationships
+Classifications,Classifications
+Clinical patient master (healthcare activity only).,سريري مريض رئيسي (الرعاية الصحية نشاط فقط).
 Closed,مغلق
+Code,الرمز
+Comments,تعليقات
+Commercial,تجاري
+Commercial customer master (AR/sales).,تجاري عميل رئيسي (AR/مبيعات).
+Commercial Registration,تجاري تسجيل
 Commission Accrual,استحقاق العمولات
 Commission Schedule,جدول العمولات
 Company,الشركة
 Company filter is required.,الشركة تصفية مطلوب
-Complaint,Complaint
+Company Partner,الشركة شريك
+Company/Contact Person,الشركة/جهة اتصال شخص
+Complaint,شكوى
 Completed,مكتمل
 Compliance,امتثال
 Compliance checks complete,اكتملت فحوصات الامتثال
@@ -65,22 +104,37 @@ Compliance Exceptions (IFRS),استثناءات الامتثال (IFRS)
 Compliance Exceptions (Tax),استثناءات الامتثال (ضريبي)
 Compliance Exceptions Dashboard,لوحة استثناءات الامتثال
 Compliance Reports,تقارير الامتثال
+Computed slot start (date + start_time) for conflict detection.,Computed slot start (date + start_time) for conflict detection.
+Confirmed,مؤكد
 Construction,المقاولات
 Construction & Engineering,المقاولات والهندسة
+Construction Details,تفاصيل المقاولات
+Consultancy Grade,Consultancy Grade
+Consultant Profile,استشاري الملف الشخصي
+Consultation,Consultation
 Consumer Finance,التمويل الاستهلاكي
 Contact,جهة اتصال
+Contacts,جهات اتصال
+"Contacts, Addresses & Documents","جهات اتصال, العناوين و المستندات"
+Contract Value,عقد قيمة
+Contractor Grade,مقاول درجة
+Contractor Profile,مقاول الملف الشخصي
+Contractor/Subcontractor,مقاول/مقاول باطن
 Converted,Converted
 Core ERP,ERP الأساسي
 Corporate,مؤسسي
 Cost Center,مركز التكلفة
 Country,الدولة
+CR Number,CR الرقم
 Create,إنشاء
-Create or review your first **CRM Interaction Log** record from this workspace.,Create or review your first **CRM Interaction Log** record from this workspace.
+Create or review your first **CRM Interaction Log** record from this workspace.,أنشئ أو راجع أول سجل **إدارة العملاء Interaction السجل** من مساحة العمل هذه.
 Create or review your first **CRM Lead** record from this workspace.,أنشئ أو راجع أول سجل **إدارة العملاء عميل محتمل** من مساحة العمل هذه.
 Create or review your first **Customer Profile** record from this workspace.,أنشئ أو راجع أول سجل **العميل الملف الشخصي** من مساحة العمل هذه.
 Create or review your first **Omnexa Sales Settings** record from this workspace.,أنشئ أو راجع أول سجل **إعدادات مبيعات Omnexa** من مساحة العمل هذه.
+Create or review your first **Party** record from this workspace.,أنشئ أو راجع أول سجل **Party** من مساحة العمل هذه.
 Create or review your first **User Branch Access** record from this workspace.,أنشئ أو راجع أول سجل **مستخدم الفرع الوصول** من مساحة العمل هذه.
-Creation Date,Creation Date
+Creation Date,تاريخ إنشاء
+Credit Days,دائن أيام
 Credit Engine,محرك الائتمان
 Credit Limit,دائن حد
 Credit Risk,مخاطر الائتمان
@@ -89,49 +143,80 @@ CRM,إدارة العملاء
 CRM Campaign,إدارة العملاء حملة
 CRM Campaign Register,سجل إدارة العملاء حملة
 CRM Case SLA Compliance,إدارة العملاء قضية SLA امتثال
-CRM Case Ticket,CRM Case Ticket
-CRM Case Ticket Register,CRM Case Ticket Register
+CRM Case Ticket,تذكرة إدارة العملاء قضية
+CRM Case Ticket Register,سجل تذكرة إدارة العملاء قضية
 CRM Customer Revenue,إدارة العملاء العميل الإيراد
-CRM Interaction Log,CRM Interaction Log
-CRM Interaction Log Register,CRM Interaction Log Register
+CRM Interaction Log,إدارة العملاء Interaction السجل
+CRM Interaction Log Register,سجل إدارة العملاء Interaction السجل
 CRM Lead,إدارة العملاء عميل محتمل
 CRM Lead Register,سجل إدارة العملاء عميل محتمل
 CRM Opportunity,إدارة العملاء فرصة
 CRM Opportunity Register,سجل إدارة العملاء فرصة
-CRM Pipeline Value,إدارة العملاء مسار القيمة
+CRM Pipeline Value,إدارة العملاء مسار قيمة
+Crop Grower Profile,Crop Grower Profile
+Crop Types,Crop الأنواع
 Cross-module operations,عمليات متكاملة
+Cultivation Area,Cultivation Area
 Currency,العملة
 Custom Documents,المستندات المخصصة
 Customer,العميل
+Customer already has an active schedule overlapping this slot.,العميل بالفعل لديه نشط جدول overlapping هذا slot.
 Customer Code,رمز العميل
-Customer Code must be unique per company.,Customer Code must be unique per company.
+Customer Code must be unique per company.,يجب أن رمز العميل يكون فريد لكل شركة.
+Customer Feedback,العميل ملاحظات
+Customer Follow Up,العميل Follow أعلى
 Customer Name,اسم العميل
 Customer Profile,العميل الملف الشخصي
 Customer Profile Register,سجل العميل الملف الشخصي
+Customer Schedule,العميل جدولة
+Customer Since,العميل منذ
 Customer Type,نوع العميل
+Customer/Representative,العميل/مندوب
+Dairy,Dairy
 Dashboard,لوحة معلومات
-Deal Value,Deal Value
+Date,التاريخ
+Deal Value,صفقة قيمة
+Dedicated Manager,Dedicated Manager
 Delete,حذف
+Delivery,تسليم
+Demolition,هدم
+Description,الوصف
 Design & quantities (BOQ),التصميم والكميات (جدول الكميات)
 Desk,المكتب
 Details,التفاصيل
+Developer License No,مطور الترخيص لا
 Development Budget,ميزانية التطوير
 Development Project,مشروع تطوير
 Development Project Register,سجل مشاريع التطوير
 Development project register,سجل مشاريع التطوير
 Direction,الاتجاه
+Display Name,اسم العرض
+Distribution Territory,Distribution Territory
+Distribution Tier,التوزيع مستوى
+Distributor Profile,موزّع الملف الشخصي
+District,District
+Documents,المستندات
 Documents & Integration,المستندات والتكامل
 DRAFT,مسودة
 Draft,مسودة
+Drip,Drip
+Due Date,تاريخ الاستحقاق
 Duplicate,نسخ
 E-Invoice,الفاتورة الإلكترونية
 Edit,تعديل
 Education,التعليم
 Email,البريد الإلكتروني
 Email Campaign,البريد الإلكتروني حملة
+Employee,الموظف
+Employee/Organization,الموظف/منظمة
 End Date,تاريخ النهاية
 End Date cannot be before Start Date.,النهاية التاريخ لا يمكن يكون قبل بدء التاريخ.
+End Time,وقت الانتهاء
+End Time must be after Start Time.,يجب أن وقت الانتهاء يكون بعد بدء الوقت.
+Ended,منتهي
 Engineering Consulting,الاستشارات الهندسية
+Engineering License No,هندسة الترخيص لا
+English,الإنجليزية
 Erpgenex Property Mgmt,إدارة العقارات
 Erpgenex Realestate Dev,التطوير العقاري
 Erpgenex Realestate Sales,التسويق العقاري
@@ -139,12 +224,17 @@ ERPGENEX — Core ERP,ERPGENEX — ERP الأساسي
 ERPGENEX — Dashboard,ERPGENEX — لوحة المعلومات
 Escalated,Escalated
 Escalation Rule,قاعدة تصعيد الإيجار
+Estimated Yield,Estimated Yield
 Event,حدث
 Executive Dashboard,لوحة المدير التنفيذية
-Expected Closing Date,Expected Closing Date
-Expected Deal Value,Expected Deal Value
+Expected Closing Date,تاريخ متوقع إغلاق
+Expected Deal Value,متوقع صفقة قيمة
+Expiry Date,تاريخ الانتهاء
 Explore this workspace,استكشف مساحة العمل
 Factoring,التخصيم
+Farm,Farm
+Farm Size,Farm Size
+Farmer Profile,Farmer الملف الشخصي
 Field PWA,تطبيق الميدان
 Filters,المرشحات
 Filters Applied,الفلاتر المطبقة
@@ -156,42 +246,72 @@ Finance Group,المجموعة المالية
 Finance SoD Blocks,حظر فصل المهام (SoD)
 Finance Workcenter,مركز عمل المالية
 Financial Profile,مالي الملف الشخصي
+Finishing,Finishing
 Fixed Assets,الأصول الثابتة
 Fleet Manager,أسطول مدير
+Flood,Flood
 Form,نموذج
+Franchise,Franchise
+French,French
 Further,المزيد
 GDPR Consent,GDPR Consent
+General Contracting,General Contracting
 General Ledger,دفتر الأستاذ العام
 Generated at,أُنشئ في
 Generated by,أُنشئ بواسطة
 Generated Revenue,مُنشأ الإيراد
-Get started with CRM Interaction Log,Get started with CRM Interaction Log
+Get started with CRM Interaction Log,ابدأ بـ إدارة العملاء Interaction السجل
 Get started with CRM Lead,ابدأ بـ إدارة العملاء عميل محتمل
 Get started with Customer Profile,ابدأ بـ العميل الملف الشخصي
 Get started with Omnexa Sales Settings,إعدادات ابدأ بـ Omnexa مبيعات
+Get started with Party,احصل بدأ مع Party
 Get started with User Branch Access,ابدأ بـ مستخدم الفرع الوصول
 GL Account,حساب GL
 Global Defaults,الإعدادات العامة
+Goats,Goats
+Gold,ذهبي
 Governance,الحوكمة
 Governance Overview,نظرة عامة على الحوكمة
 Government,حكومي
+Governorate,Governorate
+Governorate / State,Governorate / State
+Grade 1,درجة 1
+Grade 2,درجة 2
+Grade 3,درجة 3
+Grade 4,درجة 4
+Grade 5,درجة 5
+Grade A,درجة A
+Grade B,درجة B
+Grade C,درجة C
+Greenhouse,Greenhouse
+Guardian/Student,Guardian/Student
 Guest,زائر
 Handover & defects (snagging),التسليم والعيوب
 Handover Package,حزمة التسليم
 Healthcare,الرعاية الصحية
 Help,مساعدة
+Herd Size,Herd Size
 High,مرتفع
 Home,الرئيسية
 HR,الموارد البشرية
+HR employee record.,الموارد البشرية موظف سجل.
+ID Type,نوع المعرّف
+ID Value,المعرّف قيمة
+Identifications,Identifications
 IFRS 16 Liability,التزام الإيجار IFRS 16
+In Person,في شخص
 In Progress,قيد التنفيذ
 Inactive,غير نشط
 Inbound,وارد
 Individual,Individual
+Industrial,صناعي
 Industry Segment,صناعة قطعة
 Industry Solutions,حلول القطاعات
+Infrastructure,Infrastructure
 Inquiry,Inquiry
 Insights,رؤى وتحليلات
+Insurance Expiry,تأمين انتهاء الصلاحية
+Insurance Policy No,تأمين سياسة لا
 Interaction Date,Interaction Date
 Interaction Details,Interaction Details
 Interaction Owner,Interaction Owner
@@ -202,10 +322,13 @@ Inventory Low Stock Items,أصناف منخفضة المخزون
 Inventory Reorder Needed,أصناف تحتاج إعادة طلب
 Inventory Stock Items,أصناف المخزون
 Investigating,Investigating
+Irrigation Type,Irrigation Type
 Item,الصنف
 Journal Entry,قيد يومية
 Land & project charter,الأرض وميثاق المشروع
+Land Area,أرض مساحة
 Land Parcel,قطعة أرض
+Landscaping,Landscaping
 Language,اللغة
 Last Month,الشهر الماضي
 Last Week,الأسبوع الماضي
@@ -219,29 +342,59 @@ Lead Status,حالة عميل محتمل
 Leasing & occupancy (IFRS 16 / IPSAS rent),التأجير والإشغال (IFRS 16 / IPSAS)
 Leasing Finance,التمويل التأجيري
 Leasing Mandate,تفويض تأجير
+Legal Client,عميل قانوني
+License Expiry,الترخيص انتهاء الصلاحية
+Linkage,Linkage
 Linked Accounting Customer,مرتبط المحاسبة العميل
+Linked Customer,مرتبط العميل
+Linked DocType,نوع مرتبط Doc
+Linked Document,مرتبط مستند
+Linked Supplier,مرتبط المورد
 List,قائمة
+Livestock Owner Profile,Livestock المالك الملف الشخصي
+Livestock Type,Livestock Type
+Local,محلي
+Location,الموقع
 Login,تسجيل الدخول
+Logistics,لوجستيات
 Logout,تسجيل الخروج
 Lost,Lost
 Low,منخفض
+Main Crops,Main Crops
+Main Trade,رئيسي تجارة
 Maintenance — service requests,الصيانة — طلبات الخدمة
 Management Agreement,اتفاقية إدارة
 Manual,يدوي
 Manufacturing,التصنيع
 Marketing Manager,تسويق مدير
+Max Project Value,الحد الأقصى مشروع قيمة
 Medium,متوسط
+Meeting,اجتماع
 Menu,القائمة
+MEP,MEP
+Merged,Merged
+Mixed,مختلط
+Mixed Use,مختلط الاستخدام
 Mobile No,الجوال لا
+Monthly,شهري
+Monthly Purchase Volume,شهري شراء حجم
 Mortgage Finance,التمويل العقاري
 My work,عملي
 Name,الاسم
+Name (AR),الاسم (AR)
+Name (EN),الاسم (EN)
+National,وطني
+National ID,الرقم القومي
 Negotiation,Negotiation
 New,جديد
+Next Renewal,Next Renewal
+No Show,لا عرض
 None,لا شيء
+Not permitted,Not permitted
 Notes,ملاحظات
 Notifications,الإشعارات
 Number Card,بطاقة رقمية
+Nursery Student,الحضانة الصفراء طالب
 Occupancy,الإشغال
 Omnexa Accounting Settings,إعدادات محاسبة Omnexa
 Omnexa Customer Core Document Summary,Omnexa العميل Core المستند ملخص
@@ -253,13 +406,18 @@ Omnexa Stock Settings,إعدادات مخزون Omnexa
 Open,مفتوح
 Open report Compliance Exceptions Dashboard,فتح تقرير لوحة استثناءات الامتثال
 Operating Scenarios,سيناريوهات التشغيل
+Operational Masters,Operational Masters
 Operational Risk,المخاطر التشغيلية
-Opportunities,Opportunities
+Opportunities,الفرص
 Opportunity,فرصة
 Opportunity Owner,فرصة المالك
 Opportunity Title,فرصة العنوان
+Organic Certified,Organic Certified
+Organization,منظمة
+Organization Scope,منظمة نطاق
 Other,أخرى
 Outbound,صادر
+Outcome,نتيجة
 Outstanding,Outstanding
 Outstanding Balance,Outstanding Balance
 Overdue,متأخر
@@ -267,19 +425,41 @@ Overview,نظرة عامة
 Owner,المالك
 Owner reporting & trust accounting,تقارير الملاك والحسابات الائتمانية
 Owner Statement,كشف حساب المالك
+Owner/Project,المالك/مشروع
+Owning activity — this schedule is independent per activity (IS-1).,Owning نشاط — هذا جدول هو independent لكل نشاط (هو 1).
+Owning business activity (org scope).,Owning أعمال نشاط (منظمة نطاق).
 Page,صفحة
+Parent/Child,أب/فرعي
 Partner / Vendor,شريك / مورد
+Partner/Company,شريك/الشركة
+Party,Party
+Party & Links,Party & Links
+Party 360,Party 360
+Party Category,Party Category
+Party Classification,Party Classification
+Party Dashboard,Party لوحة المعلومات
+Party Identification,Party Identification
+Party Relationship,Party Relationship
+Party Type,Party Type
+Party {0} not found.,لم يُعثر على Party {0}
+Passport,جواز سفر
+Patient,المريض
+Patient/Guardian,Patient/Guardian
 Payment Entry,سند قبض/صرف
 Payment Plan Item,بند خطة السداد
+Payment Terms,السداد فترات
 PENDING,قيد الانتظار
 Pending,قيد الانتظار
 PENDING_APPROVAL,قيد الموافقة
 Performance,أداء
 Permit Milestone,معلم التصريح
+Phone,الهاتف
 Pipeline,مسار
-Pipeline Value,مسار القيمة
-Planning,Planning
+Pipeline Value,مسار قيمة
+Plan Name,اسم الخطة
+Planning,تخطيط
 Platform & Administration,المنصة والإدارة
+Platinum,بلاتيني
 PMC Lease Liability Schedule,جدول التزام الإيجار IFRS 16
 PMC Leasing Mandate,تفويض تأجير
 PMC Management Agreement,اتفاقية إدارة
@@ -293,28 +473,46 @@ PMC Rent Aging,أعمار الإيجارات
 PMC Rent Billing Register,سجل فوترة الإيجار
 PMC Rent Roll,سجل الإيجارات
 PMC Rental Contract Register,سجل عقود الإيجار
+Portal,بوابة
+Portal User,بوابة مستخدم
 Portfolio & asset registry,المحفظة وسجل الأصول
+POS Terminals,نقطة البيع الطرفيات
+Postal Code,رمز بريدي
 Posting,ترحيل
+Poultry,Poultry
+Preferred Contact,مفضل جهة اتصال
+Preferred Language,مفضل اللغة
+Primary,أساسي
+Primary Mobile,أساسي الجوال
 Priority,الأولوية
 Probability,Probability
 Probability %,Probability %
 Probability must be between 0 and 100.,Probability must be between 0 and 100.
+Procurement supplier master.,المشتريات مورد رئيسي.
+Professional Indemnity No,احترافي تعويض لا
 Profile,الملف الشخصي
 Profit and Loss,الأرباح والخسائر
 Project EV,القيمة المكتسبة للمشروع
+Project Owner Profile,مشروع المالك الملف الشخصي
+Project Type,نوع مشروع
 Projects & Services,المشاريع والخدمات
+Projects Manager,مشاريع مدير
 Projects PM,إدارة المشاريع
+Projects User,مشاريع مستخدم
 Promotion,ترقية
 Property,عقار
 Property Management,إدارة العقارات
 Property Sales Booking Register,سجل حجوزات البيع
 Property Sales Lead,عميل مبيعات عقارية
 Proposal,مقترح
-Prospect,Prospect
+Prospect,عميل محتمل
 Purchase Invoice,فاتورة شراء
 Purchase Register,سجل المشتريات
-Qualification,مؤهل
+Qualification,التأهيل
 Qualified,Qualified
+Quarterly,ربع سنوي
+Rain-fed,Rain-fed
+Rating,التقييم
 RE BOQ,جدول كميات التطوير
 RE Development,التطوير العقاري
 RE Handover Package,حزمة التسليم
@@ -329,9 +527,13 @@ Real Estate,العقارات
 Reference,المرجع
 Referral,التحويل
 Refresh,تحديث
+Regional,إقليمي
 REJECTED,مرفوض
 Related Party,Related Party
+Relationship Type,Relationship Type
+Relationships,Relationships
 Reload,إعادة تحميل
+Renewal Date,Renewal Date
 Rent Aging,أعمار الإيجارات
 Rent billing register,سجل فوترة الإيجار
 Rent Billing Run,تشغيل فوترة الإيجار
@@ -340,17 +542,24 @@ Rental Agent,تأجير وكيل
 Rental Contract,عقد إيجار
 Rental contract register,سجل عقود الإيجار
 Report,تقرير
+Requested,مطلوب
 Reservation register,سجل الحجوزات
 Reservations & unit holds,الحجوزات وحجز الوحدات
+Residential,سكني
 Resolved,محلول
 Resolved On,محلول في
+Resource,مورد
 Restaurant,المطاعم
+Retail Customer Profile,تجزئة العميل الملف الشخصي
+Retention Rate %,احتفاظ السعر %
 "Return here for shortcuts, charts, and lists for **Audit & Compliance**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **التدقيق والامتثال**.
 "Return here for shortcuts, charts, and lists for **Core ERP**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **ERP الأساسي**.
 "Return here for shortcuts, charts, and lists for **CRM**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **إدارة العملاء**.
+Reviewed,Reviewed
 Risk Score,مخاطر درجة
 Risk Score must be between 0 and 100.,يجب أن مخاطر درجة يكون بين 0 و 100.
 ROI %,ROI%
+Safety Certified,Safety Certified
 Sales Booking,حجز بيع
 Sales booking register,سجل حجوزات البيع
 Sales Commission Accrual,استحقاق عمولات المبيعات
@@ -362,38 +571,73 @@ Sales Portal,بوابة المبيعات
 Sales Register,سجل المبيعات
 Sales User,مبيعات مستخدم
 Save,حفظ
+Schedule,جدولة
+Schedule Conflict,Schedule Conflict
+Schedule Date,تاريخ جدولة
+Schedule Type,نوع جدولة
 Scoring and Value,Scoring and Value
 Search or type a command,ابحث أو اكتب أمرًا
 Search or type a command ({0}),ابحث أو اكتب أمرًا ({0})
+Season,Season
+Seats / Users,Seats / مستخدمون
+Secondary Mobile,ثانوي الجوال
 Sell,المبيعات
+Semi-Annual,Semi-Annual
+Series,سلسلة
+Service,خدمة
+Service Contract,خدمة عقد
+Service Customer Profile,خدمة العميل الملف الشخصي
 Service Request,خدمة طلب
+Service Tier,خدمة مستوى
 Services,الخدمات
+Services Details,تفاصيل الخدمات
 Settings,الإعدادات
+Sheep,Sheep
 Shortcut,اختصار
-SLA Breached,SLA Breached
+Silver,فضي
+Site Visit,الموقع زيارة
+SLA Breached,اتفاقية مستوى الخدمة Breached
 SLA Compliance %,SLA امتثال %
 SLA Due Date,تاريخ SLA مستحق
+SLA Policy,SLA سياسة
+Slot End,Slot النهاية
+Slot Start,Slot Start
 SME Microfinance,التمويل متناهي الصغر
 SME Retail Finance,تمويل المنشآت والتجزئة
 SMS,رسالة نصية
 SMS Campaign,رسالة نصية حملة
+Social,اجتماعي
+Sort Order,ترتيب أمر
+Specialization,Specialization
+Sprinkler,Sprinkler
 Stage,المرحلة
+Standard,معيار
 Start Date,تاريخ البدء
+Start Time,وقت البدء
 Status,الحالة
 Stock,المخزون
+Store Count,مخزن عدد
+Student,طالب
 Subcontract,مقاول باطن
+Subcontractor Profile,مقاول باطن الملف الشخصي
 Subject,الموضوع
 Submit,إرسال
+Subscription Profile,الاشتراك الملف الشخصي
+Summer,Summer
 Supplier,المورد
 Support Manager,مساندة مدير
 Support User,مساندة مستخدم
 Supporting Attachment,مرفق داعم
+Suspended,معلق
 System Manager,مدير النظام
 Target Audience Size,Target Audience Size
+Task,مهمة
 Task List,قائمة المهام
 Tax ID,ضريبة المعرّف
+Tax ID / VAT,ضريبة المعرّف / VAT
 Technical,Technical
 Tenant (Customer),المستأجر (العميل)
+Territory,Territory
 This Month,هذا الشهر
 This Week,هذا الأسبوع
 Timezone,المنطقة الزمنية
@@ -403,30 +647,54 @@ ToDo,مهمة
 Total,الإجمالي
 Total Cases,الإجمالي قضايا
 Total Revenue,الإجمالي الإيراد
+Total Units,الإجمالي وحدات
 Tourism,السياحة
+Trade Details,تفاصيل تجارة
+Trade License No,تجارة الترخيص لا
+Trade Specialty,Trade Specialty
 Trading,التجارة
 Trading & Manufacturing,التجارة والتصنيع
-Triage and SLA,Triage and SLA
+Triage and SLA,فرز و اتفاقية مستوى الخدمة
 Trial Balance,ميزان المراجعة
+Type,النوع
+Unclassified,Unclassified
+Unified Number,Unified Number
 Unit,وحدة
 Unit Inventory,مخزون الوحدات
 Unit inventory & sales readiness,مخزون الوحدات وجاهزية البيع
 Unit inventory overview,نظرة عامة على مخزون الوحدات
 Unit Reservation,حجز وحدة
 Unit Reservation Register,سجل حجز الوحدات
+Universal party registry link.,عالمي party سجل رابط.
+Unsupported master DocType {0}.,غير مدعوم رئيسي Doc النوع {0}.
 Update,تحديث
+Valid From,صالح من
+Valid To,صالح حتى
+Validation,التحقق
+Vehicle Count,مركبة عدد
 Vehicle Finance,تمويل المركبات
+"Vehicle, technician, room, or other bookable resource.","مركبة, فني, غرفة, أو أخرى bookable مورد."
 Verify,تحقق
+Vet Registration No,Vet تسجيل لا
+Visit,زيارة
 Warehouse,المستودع
+Warehouse Locations,المستودع المواقع
+Warehouse Size,المستودع حجم
 Web,Web
 Web Chat,Web Chat
+Website,موقع إلكتروني
 WhatsApp,Whats App
-Won,Won
+Wholesale Customer Profile,جملة العميل الملف الشخصي
+Winter,Winter
+Won,فائز
 Working paper — not a statutory audit opinion,ورقة عمل — ليست رأي تدقيق قانوني
 Workspace,مساحة العمل
 Workspaces,مساحات العمل
+Year-round,Year-round
+Years of Experience,سنوات من خبرة
 Yesterday,أمس
 You are ready to work in Core ERP.,أنت جاهز للعمل في ERP الأساسي.
+{0} {1} not found.,لم يُعثر على {0} {1}
 ✅ Handover,✅ التسليم
 🎯 CRM,🎯 إدارة العملاء
 🏗️ Projects,🏗️ المشاريع

@@ -396,3 +396,30 @@ def get_party_dashboard() -> dict:
 		except Exception:
 			continue
 	return out
+
+
+# Party Category codes that are activity-scoped: "patient" belongs to
+# Healthcare only, "student" to Education/Nursery. Everywhere else the
+# generic counterparty is a Customer.
+_SCOPED_CATEGORY_EXCLUDE: dict[str, tuple[str, ...]] = {
+	"Healthcare Patient": ("student",),
+	"Education Student": ("patient",),
+	"Nursery Student": ("patient",),
+}
+_DEFAULT_EXCLUDE = ("patient", "student")
+
+
+@frappe.whitelist()
+def party_category_scope() -> dict:
+	"""Party Category codes to hide for the current org context.
+
+	Non-healthcare screens must not offer "Patient" (Customer covers it);
+	education screens offer "Student" instead.
+	"""
+	try:
+		from omnexa_core.omnexa_core.party_scope import party_doctype_for_user
+		doctype = party_doctype_for_user()
+		exclude = list(_SCOPED_CATEGORY_EXCLUDE.get(doctype, _DEFAULT_EXCLUDE))
+	except Exception:
+		exclude = list(_DEFAULT_EXCLUDE)
+	return {"exclude": exclude}
