@@ -9,7 +9,6 @@ MASTER_LINKS = {
 	"customer": ("Customer", "عميل"),
 	"supplier": ("Supplier", "مورد"),
 	"employee": ("Employee", "موظف"),
-	"healthcare_patient": ("Healthcare Patient", "مريض"),
 	"education_student": ("Education Student", "طالب"),
 	"nursery_student": ("Nursery Student", "طالب روضة"),
 	"company_partner": ("Company Partner", "شريك"),
@@ -34,29 +33,10 @@ INDUSTRY_PROFILE_DOCTYPES = [
 
 class Party(Document):
 	def validate(self):
-		self._validate_healthcare_patient_scope()
 		self._validate_links()
 		self._validate_classifications()
 		self._sync_display_name()
 		self._sync_master_party_links()
-
-	def _validate_healthcare_patient_scope(self):
-		"""Patient links are Healthcare-only — clear them under any other activity."""
-		if not (self.get("healthcare_patient") or "").strip():
-			return
-		activity = (self.get("activity") or "").strip()
-		if not activity:
-			try:
-				from omnexa_core.omnexa_core.session_context import get_view_context
-				activity = (get_view_context().get("selected_activity")
-							or get_view_context().get("activity") or "").strip()
-			except Exception:
-				activity = ""
-		if not activity:
-			return
-		slug = frappe.db.get_value("Activity", activity, "app_slug") or ""
-		if slug and slug != "omnexa_healthcare":
-			self.healthcare_patient = None
 
 	def _validate_links(self):
 		for field, (doctype, label) in MASTER_LINKS.items():

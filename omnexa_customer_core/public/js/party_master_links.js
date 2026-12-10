@@ -6,7 +6,6 @@
 
 	// master link field -> required Activity.app_slug
 	const VERTICAL_LINKS = {
-		healthcare_patient: "omnexa_healthcare",
 		education_student: "omnexa_education",
 		nursery_student: "omnexa_nursery",
 	};

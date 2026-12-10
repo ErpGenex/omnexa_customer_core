@@ -24,7 +24,7 @@ PARTY_DOCTYPE = "Party"
 #: Fields searched across Party + linked operational masters.
 _SEARCH_FIELDS = ("party_name_en", "party_name_ar", "display_name", "primary_mobile",
                   "secondary_mobile", "whatsapp", "email", "customer", "supplier",
-                  "employee", "healthcare_patient", "education_student", "legal_client")
+                  "employee", "education_student", "legal_client")
 
 
 def _check_read():
@@ -65,7 +65,7 @@ def search_parties(query: str | None = None, party_type: str | None = None,
 				  "secondary_mobile", "whatsapp", "email"):
 			or_filters[f] = ["like", like]
 		# master links resolve by name match too
-		for f in ("customer", "supplier", "employee", "healthcare_patient",
+		for f in ("customer", "supplier", "employee",
 				  "education_student", "legal_client"):
 			or_filters[f] = ["like", like]
 	rows = frappe.get_all(
@@ -74,7 +74,7 @@ def search_parties(query: str | None = None, party_type: str | None = None,
 		or_filters=or_filters or None,
 		fields=["name", "party_name_en", "party_name_ar", "display_name", "party_type",
 				"status", "primary_mobile", "email", "customer", "supplier",
-				"healthcare_patient", "education_student", "company", "branch", "activity"],
+				"education_student", "company", "branch", "activity"],
 		order_by="modified desc",
 		limit_page_length=limit,
 	)
