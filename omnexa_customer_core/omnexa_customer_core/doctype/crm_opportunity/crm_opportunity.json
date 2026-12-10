@@ -32,24 +32,28 @@
   {
    "fieldname": "tab_break_overview",
    "fieldtype": "Tab Break",
-   "label": "Overview"
+   "label": "Overview",
+   "idx": 1
   },
   {
    "fieldname": "tab_break_1",
    "fieldtype": "Tab Break",
-   "label": "Details"
+   "label": "Details",
+   "idx": 2
   },
   {
    "fieldname": "tab_break_2",
    "fieldtype": "Tab Break",
-   "label": "Further"
+   "label": "Further",
+   "idx": 3
   },
   {
    "fieldname": "opportunity_title",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Opportunity Title",
-   "reqd": 1
+   "reqd": 1,
+   "idx": 4
   },
   {
    "fieldname": "company",
@@ -60,7 +64,8 @@
    "reqd": 1,
    "hidden": 1,
    "read_only": 1,
-   "in_standard_filter": 0
+   "in_standard_filter": 0,
+   "idx": 5
   },
   {
    "fieldname": "activity",
@@ -69,7 +74,8 @@
    "label": "Activity",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "Owning business activity (org scope)."
+   "description": "Owning business activity (org scope).",
+   "idx": 6
   },
   {
    "fieldname": "branch",
@@ -80,29 +86,34 @@
    "reqd": 1,
    "hidden": 1,
    "read_only": 1,
-   "in_standard_filter": 0
+   "in_standard_filter": 0,
+   "idx": 7
   },
   {
    "fieldname": "party_section",
    "fieldtype": "Section Break",
-   "label": "Related Party"
+   "label": "Related Party",
+   "idx": 8
   },
   {
    "fieldname": "lead",
    "fieldtype": "Link",
    "label": "Lead",
-   "options": "CRM Lead"
+   "options": "CRM Lead",
+   "idx": 9
   },
   {
    "fieldname": "customer_profile",
    "fieldtype": "Link",
    "label": "Customer Profile",
-   "options": "Customer Profile"
+   "options": "Customer Profile",
+   "idx": 10
   },
   {
    "fieldname": "pipeline_section",
    "fieldtype": "Section Break",
-   "label": "Pipeline"
+   "label": "Pipeline",
+   "idx": 11
   },
   {
    "default": "Prospect",
@@ -111,25 +122,29 @@
    "in_list_view": 1,
    "label": "Stage",
    "options": "Prospect\nQualified\nProposal\nNegotiation\nWon\nLost",
-   "reqd": 1
+   "reqd": 1,
+   "idx": 12
   },
   {
    "default": "0",
    "fieldname": "deal_value",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Deal Value"
+   "label": "Deal Value",
+   "idx": 13
   },
   {
    "default": "0",
    "fieldname": "probability_percent",
    "fieldtype": "Percent",
-   "label": "Probability %"
+   "label": "Probability %",
+   "idx": 14
   },
   {
    "fieldname": "expected_closing_date",
    "fieldtype": "Date",
-   "label": "Expected Closing Date"
+   "label": "Expected Closing Date",
+   "idx": 15
   },
   {
    "default": "Open",
@@ -138,22 +153,99 @@
    "in_list_view": 1,
    "label": "Status",
    "options": "Open\nWon\nLost",
-   "reqd": 1
+   "reqd": 1,
+   "idx": 16
   },
   {
    "fieldname": "opportunity_owner",
    "fieldtype": "Link",
    "label": "Opportunity Owner",
-   "options": "User"
+   "options": "User",
+   "idx": 17
   },
   {
    "fieldname": "notes",
    "fieldtype": "Small Text",
-   "label": "Notes"
+   "label": "Notes",
+   "idx": 18
   },
   {
    "fieldname": "column_break_omnexa_1",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "idx": 19
+  },
+  {
+   "fieldname": "commercial_section",
+   "fieldtype": "Section Break",
+   "label": "Commercial Details",
+   "idx": 20
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Data",
+   "label": "Contact Person",
+   "idx": 21
+  },
+  {
+   "fieldname": "expected_cost",
+   "fieldtype": "Currency",
+   "label": "Expected Cost",
+   "idx": 22
+  },
+  {
+   "fieldname": "expected_profit",
+   "fieldtype": "Currency",
+   "label": "Expected Profit",
+   "read_only": 1,
+   "idx": 23
+  },
+  {
+   "fieldname": "weighted_value",
+   "fieldtype": "Currency",
+   "label": "Weighted Value",
+   "read_only": 1,
+   "idx": 24
+  },
+  {
+   "fieldname": "competitor",
+   "fieldtype": "Data",
+   "label": "Competitor",
+   "idx": 25
+  },
+  {
+   "fieldname": "next_action",
+   "fieldtype": "Small Text",
+   "label": "Next Action",
+   "idx": 26
+  },
+  {
+   "fieldname": "next_action_date",
+   "fieldtype": "Date",
+   "label": "Next Action Date",
+   "idx": 27
+  },
+  {
+   "fieldname": "loss_reason",
+   "fieldtype": "Small Text",
+   "label": "Loss Reason",
+   "depends_on": "eval:doc.stage=='Lost' or doc.status=='Lost'",
+   "idx": 28
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Sales Quotation",
+   "read_only": 1,
+   "idx": 29
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1,
+   "idx": 30
   },
   {
    "fieldname": "attachments_section",
@@ -176,7 +268,8 @@
    "bold": 0,
    "fetch_if_empty": 0,
    "collapsible": 0,
-   "permlevel": 0
+   "permlevel": 0,
+   "idx": 31
   },
   {
    "fieldname": "supporting_attachment",
@@ -199,7 +292,8 @@
    "bold": 0,
    "fetch_if_empty": 0,
    "collapsible": 0,
-   "permlevel": 0
+   "permlevel": 0,
+   "idx": 32
   }
  ],
  "grid_page_length": 50,

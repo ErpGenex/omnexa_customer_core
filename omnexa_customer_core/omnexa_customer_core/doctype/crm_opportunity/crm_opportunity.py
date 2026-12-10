@@ -12,6 +12,7 @@ class CRMOpportunity(Document):
 		self._validate_branch_company_match()
 		self._validate_probability()
 		self._sync_status_from_stage()
+		self._derive_commercials()
 
 	def _validate_branch_company_match(self):
 		branch_company = frappe.db.get_value("Branch", self.branch, "company")
@@ -23,6 +24,11 @@ class CRMOpportunity(Document):
 	def _validate_probability(self):
 		if flt(self.probability_percent) < 0 or flt(self.probability_percent) > 100:
 			frappe.throw(_("Probability must be between 0 and 100."), title=_("Probability"))
+
+	def _derive_commercials(self):
+		"""expected_profit = deal_value - expected_cost; weighted_value = deal_value * probability/100."""
+		self.expected_profit = flt(self.deal_value) - flt(self.expected_cost)
+		self.weighted_value = flt(self.deal_value) * flt(self.probability_percent) / 100
 
 	def _sync_status_from_stage(self):
 		if self.stage == "Won":

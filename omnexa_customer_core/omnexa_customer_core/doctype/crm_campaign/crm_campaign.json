@@ -33,24 +33,28 @@
   {
    "fieldname": "tab_break_overview",
    "fieldtype": "Tab Break",
-   "label": "Overview"
+   "label": "Overview",
+   "idx": 1
   },
   {
    "fieldname": "tab_break_1",
    "fieldtype": "Tab Break",
-   "label": "Details"
+   "label": "Details",
+   "idx": 2
   },
   {
    "fieldname": "tab_break_2",
    "fieldtype": "Tab Break",
-   "label": "Further"
+   "label": "Further",
+   "idx": 3
   },
   {
    "fieldname": "campaign_name",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Campaign Name",
-   "reqd": 1
+   "reqd": 1,
+   "idx": 4
   },
   {
    "fieldname": "company",
@@ -61,7 +65,8 @@
    "reqd": 1,
    "hidden": 1,
    "read_only": 1,
-   "in_standard_filter": 0
+   "in_standard_filter": 0,
+   "idx": 5
   },
   {
    "fieldname": "activity",
@@ -70,7 +75,8 @@
    "label": "Activity",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "Owning business activity (org scope)."
+   "description": "Owning business activity (org scope).",
+   "idx": 6
   },
   {
    "fieldname": "branch",
@@ -81,12 +87,14 @@
    "reqd": 1,
    "hidden": 1,
    "read_only": 1,
-   "in_standard_filter": 0
+   "in_standard_filter": 0,
+   "idx": 7
   },
   {
    "fieldname": "planning_section",
    "fieldtype": "Section Break",
-   "label": "Planning"
+   "label": "Planning",
+   "idx": 8
   },
   {
    "default": "Email Campaign",
@@ -95,55 +103,64 @@
    "in_list_view": 1,
    "label": "Campaign Type",
    "options": "Email Campaign\nSMS Campaign\nPromotion",
-   "reqd": 1
+   "reqd": 1,
+   "idx": 9
   },
   {
    "fieldname": "start_date",
    "fieldtype": "Date",
    "label": "Start Date",
-   "reqd": 1
+   "reqd": 1,
+   "idx": 10
   },
   {
    "fieldname": "end_date",
    "fieldtype": "Date",
    "label": "End Date",
-   "reqd": 1
+   "reqd": 1,
+   "idx": 11
   },
   {
    "default": "0",
    "fieldname": "target_audience_size",
    "fieldtype": "Int",
-   "label": "Target Audience Size"
+   "label": "Target Audience Size",
+   "idx": 12
   },
   {
    "fieldname": "performance_section",
    "fieldtype": "Section Break",
-   "label": "Performance"
+   "label": "Performance",
+   "idx": 13
   },
   {
    "default": "0",
    "fieldname": "campaign_cost",
    "fieldtype": "Currency",
-   "label": "Campaign Cost"
+   "label": "Campaign Cost",
+   "idx": 14
   },
   {
    "default": "0",
    "fieldname": "generated_revenue",
    "fieldtype": "Currency",
-   "label": "Generated Revenue"
+   "label": "Generated Revenue",
+   "idx": 15
   },
   {
    "default": "0",
    "fieldname": "roi_percent",
    "fieldtype": "Percent",
    "label": "ROI %",
-   "read_only": 1
+   "read_only": 1,
+   "idx": 16
   },
   {
    "fieldname": "campaign_owner",
    "fieldtype": "Link",
    "label": "Campaign Owner",
-   "options": "User"
+   "options": "User",
+   "idx": 17
   },
   {
    "default": "Draft",
@@ -152,15 +169,48 @@
    "in_list_view": 1,
    "label": "Status",
    "options": "Draft\nActive\nCompleted\nCancelled",
-   "reqd": 1
+   "reqd": 1,
+   "idx": 18
   },
   {
    "fieldname": "column_break_omnexa_1",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "idx": 19
   },
   {
    "fieldname": "column_break_omnexa_2",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "idx": 20
+  },
+  {
+   "fieldname": "attribution_section",
+   "fieldtype": "Section Break",
+   "label": "Attribution / UTM",
+   "idx": 21
+  },
+  {
+   "fieldname": "utm_source",
+   "fieldtype": "Data",
+   "label": "UTM Source",
+   "idx": 22
+  },
+  {
+   "fieldname": "utm_medium",
+   "fieldtype": "Data",
+   "label": "UTM Medium",
+   "idx": 23
+  },
+  {
+   "fieldname": "utm_campaign",
+   "fieldtype": "Data",
+   "label": "UTM Campaign",
+   "idx": 24
+  },
+  {
+   "fieldname": "utm_content",
+   "fieldtype": "Data",
+   "label": "UTM Content",
+   "idx": 25
   },
   {
    "fieldname": "attachments_section",
@@ -183,7 +233,8 @@
    "bold": 0,
    "fetch_if_empty": 0,
    "collapsible": 0,
-   "permlevel": 0
+   "permlevel": 0,
+   "idx": 26
   },
   {
    "fieldname": "supporting_attachment",
@@ -206,7 +257,8 @@
    "bold": 0,
    "fetch_if_empty": 0,
    "collapsible": 0,
-   "permlevel": 0
+   "permlevel": 0,
+   "idx": 27
   }
  ],
  "grid_page_length": 50,

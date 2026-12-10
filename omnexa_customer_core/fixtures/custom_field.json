@@ -1,0 +1,26 @@
+[
+ {
+  "name": "Sales Quotation-crm_opportunity",
+  "doctype": "Custom Field",
+  "dt": "Sales Quotation",
+  "label": "CRM Opportunity",
+  "fieldname": "crm_opportunity",
+  "fieldtype": "Link",
+  "options": "CRM Opportunity",
+  "insert_after": "pipeline_opportunity",
+  "module": "Omnexa Customer Core",
+  "idx": 0
+ },
+ {
+  "name": "Sales Order-crm_opportunity",
+  "doctype": "Custom Field",
+  "dt": "Sales Order",
+  "label": "CRM Opportunity",
+  "fieldname": "crm_opportunity",
+  "fieldtype": "Link",
+  "options": "CRM Opportunity",
+  "insert_after": "pipeline_opportunity",
+  "module": "Omnexa Customer Core",
+  "idx": 0
+ }
+]

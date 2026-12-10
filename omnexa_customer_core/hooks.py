@@ -288,6 +288,20 @@ before_request = ["omnexa_customer_core.license_gate.before_request"]
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+# Fixtures
+# ------------
+fixtures = [
+	{
+		"dt": "Custom Field",
+		"filters": [
+			["name", "in", [
+				"Sales Quotation-crm_opportunity",
+				"Sales Order-crm_opportunity",
+			]],
+		],
+	},
+]
+
 # Translation
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.

@@ -32,24 +32,28 @@
   {
    "fieldname": "tab_break_overview",
    "fieldtype": "Tab Break",
-   "label": "Overview"
+   "label": "Overview",
+   "idx": 1
   },
   {
    "fieldname": "tab_break_1",
    "fieldtype": "Tab Break",
-   "label": "Details"
+   "label": "Details",
+   "idx": 2
   },
   {
    "fieldname": "tab_break_2",
    "fieldtype": "Tab Break",
-   "label": "Further"
+   "label": "Further",
+   "idx": 3
   },
   {
    "fieldname": "lead_name",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Lead Name",
-   "reqd": 1
+   "reqd": 1,
+   "idx": 4
   },
   {
    "fieldname": "company",
@@ -60,7 +64,8 @@
    "reqd": 1,
    "hidden": 1,
    "read_only": 1,
-   "in_standard_filter": 0
+   "in_standard_filter": 0,
+   "idx": 5
   },
   {
    "fieldname": "activity",
@@ -69,7 +74,8 @@
    "label": "Activity",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "Owning business activity (org scope)."
+   "description": "Owning business activity (org scope).",
+   "idx": 6
   },
   {
    "fieldname": "branch",
@@ -80,73 +86,177 @@
    "reqd": 1,
    "hidden": 1,
    "read_only": 1,
-   "in_standard_filter": 0
+   "in_standard_filter": 0,
+   "idx": 7
   },
   {
    "fieldname": "qualification_section",
    "fieldtype": "Section Break",
-   "label": "Qualification"
+   "label": "Qualification",
+   "idx": 8
   },
   {
    "fieldname": "lead_source",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Lead Source",
-   "options": "Web\nAPI\nManual\nCampaign\nReferral"
+   "options": "Website\nLanding Page\nSocial Media\nAdvertisement\nCampaign\nReferral\nPhone Call\nTrade Show\nEmail\nPartner\nAPI\nManual",
+   "idx": 9
   },
   {
-   "default": "Open",
+   "default": "New",
    "fieldname": "lead_status",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Lead Status",
-   "options": "Open\nQualified\nConverted\nLost",
-   "reqd": 1
+   "options": "New\nContacted\nQualified\nNurturing\nConverted\nDisqualified\nLost",
+   "reqd": 1,
+   "idx": 10
   },
   {
    "fieldname": "mobile_no",
    "fieldtype": "Data",
-   "label": "Mobile No"
+   "label": "Mobile No",
+   "idx": 11
   },
   {
    "fieldname": "email",
    "fieldtype": "Data",
-   "label": "Email"
+   "label": "Email",
+   "idx": 12
   },
   {
    "fieldname": "scoring_section",
    "fieldtype": "Section Break",
-   "label": "Scoring and Value"
+   "label": "Scoring and Value",
+   "idx": 13
   },
   {
    "default": "0",
    "fieldname": "lead_score",
    "fieldtype": "Percent",
-   "label": "Lead Score"
+   "label": "Lead Score",
+   "idx": 14
   },
   {
    "default": "0",
    "fieldname": "expected_deal_value",
    "fieldtype": "Currency",
-   "label": "Expected Deal Value"
+   "label": "Expected Deal Value",
+   "idx": 15
   },
   {
    "fieldname": "industry_segment",
    "fieldtype": "Data",
-   "label": "Industry Segment"
+   "label": "Industry Segment",
+   "idx": 16
   },
   {
    "fieldname": "notes",
    "fieldtype": "Small Text",
-   "label": "Notes"
+   "label": "Notes",
+   "idx": 17
   },
   {
    "fieldname": "column_break_omnexa_1",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "idx": 18
   },
   {
    "fieldname": "column_break_omnexa_2",
-   "fieldtype": "Column Break"
+   "fieldtype": "Column Break",
+   "idx": 19
+  },
+  {
+   "fieldname": "organization_section",
+   "fieldtype": "Section Break",
+   "label": "Organization & Contact",
+   "idx": 20
+  },
+  {
+   "fieldname": "organization",
+   "fieldtype": "Data",
+   "label": "Organization / Company",
+   "idx": 21
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Data",
+   "label": "Contact Person",
+   "idx": 22
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "idx": 23
+  },
+  {
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website",
+   "idx": 24
+  },
+  {
+   "fieldname": "campaign",
+   "fieldtype": "Link",
+   "label": "Campaign",
+   "options": "CRM Campaign",
+   "idx": 25
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "Assigned To",
+   "options": "User",
+   "idx": 26
+  },
+  {
+   "fieldname": "followup_section",
+   "fieldtype": "Section Break",
+   "label": "Follow-up",
+   "idx": 27
+  },
+  {
+   "fieldname": "last_contact_date",
+   "fieldtype": "Date",
+   "label": "Last Contact Date",
+   "idx": 28
+  },
+  {
+   "fieldname": "next_follow_up_date",
+   "fieldtype": "Date",
+   "label": "Next Follow-up Date",
+   "idx": 29
+  },
+  {
+   "fieldname": "lost_reason",
+   "fieldtype": "Small Text",
+   "label": "Lost / Disqualified Reason",
+   "depends_on": "eval:doc.lead_status in ['Lost','Disqualified']",
+   "idx": 30
+  },
+  {
+   "fieldname": "conversion_section",
+   "fieldtype": "Section Break",
+   "label": "Conversion",
+   "idx": 31
+  },
+  {
+   "fieldname": "converted_profile",
+   "fieldtype": "Link",
+   "label": "Converted Customer Profile",
+   "options": "Customer Profile",
+   "read_only": 1,
+   "idx": 32
+  },
+  {
+   "fieldname": "converted_opportunity",
+   "fieldtype": "Link",
+   "label": "Converted Opportunity",
+   "options": "CRM Opportunity",
+   "read_only": 1,
+   "idx": 33
   },
   {
    "fieldname": "attachments_section",
@@ -169,7 +279,8 @@
    "bold": 0,
    "fetch_if_empty": 0,
    "collapsible": 0,
-   "permlevel": 0
+   "permlevel": 0,
+   "idx": 34
   },
   {
    "fieldname": "supporting_attachment",
@@ -192,7 +303,8 @@
    "bold": 0,
    "fetch_if_empty": 0,
    "collapsible": 0,
-   "permlevel": 0
+   "permlevel": 0,
+   "idx": 35
   }
  ],
  "grid_page_length": 50,
