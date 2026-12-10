@@ -26,7 +26,7 @@ add_to_apps_screen = [
 # include js, css files in header of desk.html
 # app_include_css = "/assets/omnexa_customer_core/css/omnexa_customer_core.css"
 app_include_js = [
-	"/assets/omnexa_customer_core/js/party_master_links.js?v=20261213b",
+	"/assets/omnexa_customer_core/js/party_master_links.js?v=20261210c",
 ]
 
 # include js, css files in header of web template
