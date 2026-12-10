@@ -130,7 +130,7 @@ def find_duplicates(name: str | None = None, mobile: str | None = None,
 			_add("Party", r)
 		# operational masters by name
 		for dt, label in (("Customer", "Customer"), ("Supplier", "Supplier"),
-						  ("Healthcare Patient", "Patient"), ("Education Student", "Student")):
+						  ("Healthcare Patient", "Customer"), ("Education Student", "Student")):
 			try:
 				meta = frappe.get_meta(dt)
 				name_field = "patient_name" if dt == "Healthcare Patient" else \

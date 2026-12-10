@@ -46,7 +46,12 @@
 	window.erpPartyApplyMasterVisibility = function (frm) {
 		if (!frm || frm.doctype !== "Party") return;
 		const activity = (frm.doc.activity || "").trim() || scopeActivity();
-		if (!activity) return; // unknown scope -> leave everything visible
+		if (!activity) {
+			// No activity scope — vertical masters (Patient / Student / Nursery
+			// Student) must never leak onto generic parties used in sales.
+			Object.keys(VERTICAL_LINKS).forEach((fn) => setLinkVisibility(frm, fn, false));
+			return;
+		}
 		activitySlug(activity).then((slug) => {
 			Object.keys(VERTICAL_LINKS).forEach((fn) => {
 				setLinkVisibility(frm, fn, slug === VERTICAL_LINKS[fn]);
