@@ -14,6 +14,7 @@ from datetime import date, timedelta
 
 import frappe
 from frappe import _
+from frappe.utils import flt
 
 _SALES_ROLES = {"Sales Manager", "Sales User", "Sales Master Manager"}
 _SUPPORT_ROLES = {"Support Manager", "Support User", "Support Agent"}
@@ -585,3 +586,150 @@ def get_command_center(
 	}
 
 	return ctx
+
+
+# ---------------------------------------------------------------------------
+# Customer 360
+# ---------------------------------------------------------------------------
+
+
+def _cp_filters(profile: str, **extra) -> dict:
+	f = {"customer_profile": profile}
+	f.update(extra)
+	return f
+
+
+@frappe.whitelist()
+def search_customers(q: str = "", limit: int = 20) -> list[dict]:
+	"""Picker search for the Customer 360 page — respects read permissions."""
+	frappe.has_permission("Customer Profile", "read", throw=True)
+	q = (q or "").strip()
+	filters = {}
+	if q:
+		filters["customer_name"] = ["like", f"%{q}%"]
+	rows = frappe.get_list(
+		"Customer Profile",
+		filters=filters,
+		fields=["name", "customer_name", "customer_code", "linked_customer", "status"],
+		order_by="customer_name",
+		limit_page_length=min(int(limit or 20), 50),
+	)
+	return rows
+
+
+@frappe.whitelist()
+def get_customer_360(customer_profile: str) -> dict:
+	"""Unified 360 view for one Customer Profile.
+
+	Every section is permission-filtered via frappe.get_list; financial
+	documents are only included when the user can read them.
+	"""
+	frappe.has_permission("Customer Profile", "read", throw=True)
+	if not frappe.db.exists("Customer Profile", customer_profile):
+		frappe.throw(_("Customer Profile not found"), frappe.DoesNotExistError)
+
+	profile = frappe.get_doc("Customer Profile", customer_profile)
+	out = {"profile": profile.as_dict()}
+
+	party_name = profile.party or frappe.db.get_value(
+		"Party", {"customer": profile.linked_customer} if profile.linked_customer else {"name": "__none__"}, "name"
+	)
+	if party_name:
+		out["party"] = frappe.get_doc("Party", party_name).as_dict()
+
+	customer = profile.linked_customer or (out["party"].get("customer") if out.get("party") else None)
+	out["customer"] = customer
+
+	# ---- CRM relationships ----
+	# Leads link to a profile only after conversion (converted_profile).
+	out["leads"] = frappe.get_list(
+		"CRM Lead",
+		filters={"converted_profile": customer_profile},
+		fields=["name", "lead_name", "lead_status", "lead_source", "lead_score",
+				"expected_deal_value", "assigned_to", "creation"],
+		order_by="creation desc", limit_page_length=20,
+	)
+
+	out["opportunities"] = frappe.get_list(
+		"CRM Opportunity",
+		filters=_cp_filters(customer_profile),
+		fields=["name", "opportunity_title", "stage", "status", "deal_value",
+				"probability_percent", "expected_closing_date", "opportunity_owner", "creation"],
+		order_by="creation desc", limit_page_length=20,
+	)
+
+	out["interactions"] = frappe.get_list(
+		"CRM Interaction Log",
+		filters=_cp_filters(customer_profile),
+		fields=["name", "interaction_date", "channel", "subject", "direction",
+				"interaction_owner", "opportunity", "lead"],
+		order_by="interaction_date desc", limit_page_length=30,
+	)
+
+	out["follow_ups"] = frappe.get_list(
+		"Customer Follow Up",
+		filters=_cp_filters(customer_profile),
+		fields=["name", "follow_up_type", "subject", "due_date", "status",
+				"follow_up_owner", "outcome"],
+		order_by="due_date desc", limit_page_length=30,
+	)
+
+	out["cases"] = frappe.get_list(
+		"CRM Case Ticket",
+		filters=_cp_filters(customer_profile),
+		fields=["name", "title", "status", "priority", "case_category",
+				"assigned_to", "sla_due_date", "is_sla_breached", "creation"],
+		order_by="creation desc", limit_page_length=20,
+	)
+
+	out["feedback"] = frappe.get_list(
+		"Customer Feedback",
+		filters=_cp_filters(customer_profile),
+		fields=["name", "rating", "channel", "feedback_date", "status", "comments"],
+		order_by="feedback_date desc", limit_page_length=20,
+	)
+	ratings = [int(f.rating) for f in out["feedback"] if f.rating]
+	out["satisfaction"] = round(sum(ratings) / len(ratings), 1) if ratings else None
+
+	out["files"] = frappe.get_list(
+		"File",
+		filters={"attached_to_doctype": "Customer Profile", "attached_to_name": customer_profile},
+		fields=["name", "file_name", "file_url", "file_type", "creation"],
+		order_by="creation desc", limit_page_length=20,
+	)
+
+	# ---- commercial documents (only when readable) ----
+	out["documents"] = {}
+	if customer and frappe.has_permission("Sales Invoice", "read"):
+		out["documents"]["invoices"] = frappe.get_list(
+			"Sales Invoice",
+			filters={"customer": customer},
+			fields=["name", "posting_date", "due_date", "grand_total", "outstanding_amount",
+					"status", "docstatus"],
+			order_by="posting_date desc", limit_page_length=15,
+		)
+	if customer and frappe.has_permission("Sales Order", "read"):
+		out["documents"]["sales_orders"] = frappe.get_list(
+			"Sales Order",
+			filters={"customer": customer},
+			fields=["name", "transaction_date", "delivery_date", "grand_total",
+					"status", "docstatus"],
+			order_by="transaction_date desc", limit_page_length=15,
+		)
+	if customer and frappe.has_permission("Sales Invoice", "read"):
+		out["documents"]["quotations"] = frappe.get_list(
+			"Quotation",
+			filters={"party_name": customer},
+			fields=["name", "transaction_date", "grand_total", "status", "docstatus"],
+			order_by="transaction_date desc", limit_page_length=15,
+		) if frappe.db.exists("DocType", "Quotation") else []
+
+	out["totals"] = {
+		"invoiced": sum(flt(i.grand_total) for i in out["documents"].get("invoices", [])),
+		"outstanding": sum(flt(i.outstanding_amount) for i in out["documents"].get("invoices", [])),
+		"orders": sum(flt(s.grand_total) for s in out["documents"].get("sales_orders", [])),
+		"open_opps_value": sum(flt(o.deal_value) for o in out["opportunities"] if o.status == "Open"),
+		"open_followups": sum(1 for f in out["follow_ups"] if f.status in ("Open", "In Progress")),
+		"open_cases": sum(1 for c in out["cases"] if c.status not in ("Resolved", "Closed")),
+	}
+	return out

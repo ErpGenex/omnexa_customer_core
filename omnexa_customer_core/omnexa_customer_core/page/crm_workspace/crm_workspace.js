@@ -64,6 +64,29 @@ frappe.pages["crm-workspace"].on_page_load = function (wrapper) {
 		"الفرص": "Opportunities", "التذاكر": "Cases", "الحملات": "Campaigns",
 		"التفاعلات": "Interactions", "المتابعات": "Follow-ups", "التقييمات": "Feedback",
 		"ملفات العملاء": "Profiles",
+		// customer 360
+		"ملف العميل 360": "Customer 360",
+		"البحث في ملفات العملاء المعروضة لك حسب صلاحياتك": "Search customer profiles visible to you",
+		"اسم العميل، الكود، أو العميل المرتبط…": "Customer name, code, or linked customer…",
+		"جارٍ تحميل ملف العميل…": "Loading customer file…",
+		"لا توجد بيانات نشاط مسجلة لهذا العميل بعد.": "No activity recorded for this customer yet.",
+		"إجمالي المفوتر": "Total Invoiced", "المستحق": "Outstanding", "قيمة الطلبات": "Orders Value",
+		"قيمة الفرص المفتوحة": "Open Opportunities Value", "رضا العميل": "Satisfaction",
+		"متابعات / حالات مفتوحة": "Follow-ups / Open Cases",
+		"المستندات التجارية": "Commercial Documents", "فواتير المبيعات": "Sales Invoices",
+		"أوامر البيع": "Sales Orders", "عروض الأسعار": "Quotations",
+		"الفرص": "Opportunities", "الفرص البيعية": "Opportunities",
+		"العملاء المحتملون": "Leads", "سجل النشاط والمتابعات": "Activity & Follow-ups",
+		"حالات الخدمة": "Service Cases", "تقييمات العميل": "Customer Feedback",
+		"المرفقات": "Attachments", "فتح العميل": "Open Customer", "فتح الطرف": "Open Party",
+		"هاتف": "Phone", "بريد": "Email", "حد الائتمان": "Credit Limit",
+		"الرصيد المستحق": "Outstanding Balance", "اللغة": "Language", "مخاطر": "Risk",
+		"الفاتورة": "Invoice", "الأمر": "Order", "العرض": "Quotation",
+		"الفرصة": "Opportunity", "العميل المحتمل": "Lead", "القيمة المتوقعة": "Expected Value",
+		"الإجمالي": "Total", "التاريخ": "Date", "الحالة": "Status", "المرحلة": "Stage",
+		"القيمة": "Value", "الإغلاق المتوقع": "Expected Close", "المصدر": "Source",
+		"العنوان": "Title", "الأولوية": "Priority", "التقييم": "Rating",
+		"القناة": "Channel", "بحث": "Search",
 		"إدارة دورة المبيعات": "Sales Cycle", "خدمة العملاء": "Customer Service",
 		"التسويق": "Marketing", "تحليل العملاء": "Customer Analytics",
 		// statuses
@@ -280,6 +303,7 @@ frappe.pages["crm-workspace"].on_page_load = function (wrapper) {
 		{ key: "followups", label: "متابعات العملاء", icon: "phone" },
 		{ key: "feedback", label: "تقييمات العملاء", icon: "star-half-o" },
 		{ header: "العملاء والتحليلات" },
+		{ key: "customer360", label: "ملف العميل 360", icon: "address-card-o" },
 		{ key: "profiles", label: "ملفات العملاء", icon: "id-card-o" },
 		{ key: "parties", label: "الأطراف", icon: "address-book" },
 		{ key: "reports", label: "التقارير", icon: "bar-chart" },
@@ -331,6 +355,7 @@ frappe.pages["crm-workspace"].on_page_load = function (wrapper) {
 		};
 		if (key === "dashboard") { renderDashboard(); return; }
 		if (key === "reports") { renderReportsPage(); return; }
+		if (key === "customer360") { renderCustomer360(); return; }
 		var cfg = DOCTYPES[key];
 		if (cfg) renderDoctype(cfg, tx(NAV.filter(function (n) { return n.key === key; })[0].label));
 	}
@@ -871,6 +896,239 @@ frappe.pages["crm-workspace"].on_page_load = function (wrapper) {
 			});
 		}).catch(function (e) {
 			content.html('<div class="aws-cc"><div class="aws-cc-card" style="color:#991b1b">' + esc(tx("خطأ في تعريف النوع: ") + (e.message || e)) + "</div></div>");
+		});
+	}
+
+	// ================= Customer 360 =================
+	function c360Table(title, icon, tone, rows, cols, doctype) {
+		if (!rows || !rows.length) return "";
+		var html = '<div class="aws-cc-card"><h5 style="margin:0 0 10px;font-size:13px;color:#0f172a"><i class="fa fa-' + icon + '" style="color:' + tone + '"></i> ' + esc(title) + " (" + rows.length + ")</h5>" +
+			'<div class="aws-tbl-wrap"><table class="aws-tbl"><thead><tr>';
+		cols.forEach(function (c) { html += "<th>" + esc(c.label) + "</th>"; });
+		html += "</tr></thead><tbody>";
+		rows.forEach(function (r) {
+			html += '<tr class="aws-c360-row" data-dt="' + esc(doctype || "") + '" data-name="' + esc(r.name || "") + '">';
+			cols.forEach(function (c) {
+				var v = c.raw ? c.raw(r) : r[c.key];
+				html += "<td>" + (c.html ? v : fmt(v)) + "</td>";
+			});
+			html += "</tr>";
+		});
+		return html + "</tbody></table></div></div>";
+	}
+
+	function c360Chip(s) {
+		return '<span class="aws-chip ' + statusTone(s) + '">' + esc(statusText(s)) + "</span>";
+	}
+
+	function c360Money(v) { return v === null || v === undefined ? "—" : fmtMoney(v); }
+
+	function renderCustomer360() {
+		injectCCStyles();
+		var html = '<div class="aws-cc">' +
+			'<div class="aws-cc-head"><div><h3 class="aws-cc-title"><i class="fa fa-address-card-o" style="color:#2563eb"></i> ' + esc(L("ملف العميل 360", "Customer 360")) + '</h3>' +
+			'<div class="aws-cc-sub">' + esc(L("البحث في ملفات العملاء المعروضة لك حسب صلاحياتك", "Search customer profiles visible to you")) + "</div></div></div>" +
+			'<div class="aws-cc-card" style="margin-bottom:14px"><div style="display:flex;gap:10px;align-items:center">' +
+			'<i class="fa fa-search" style="color:#94a3b8"></i>' +
+			'<input id="c360-q" class="form-control" style="max-width:420px" placeholder="' + esc(L("اسم العميل، الكود، أو العميل المرتبط…", "Customer name, code, or linked customer…")) + '"/>' +
+			'<button id="c360-go" class="btn btn-primary btn-sm">' + esc(tx("بحث")) + "</button></div>" +
+			'<div id="c360-results" style="margin-top:10px"></div></div>' +
+			'<div id="c360-body"></div></div>';
+		content.html(html);
+
+		var timer = null;
+		function search() {
+			var q = $("#c360-q").val();
+			callAPI("omnexa_customer_core.crm_workspace_api.search_customers", { q: q, limit: 12 })
+				.then(function (rows) {
+					var box = $("#c360-results");
+					if (!rows || !rows.length) { box.html('<div class="aws-empty" style="padding:10px">' + esc(tx("لا توجد بيانات")) + "</div>"); return; }
+					var h = '<div class="aws-tbl-wrap"><table class="aws-tbl"><tbody>';
+					rows.forEach(function (r) {
+						h += '<tr class="aws-c360-pick" data-name="' + esc(r.name) + '" style="cursor:pointer">' +
+							"<td><b>" + esc(r.customer_name || r.name) + "</b></td>" +
+							"<td>" + esc(r.customer_code || "") + "</td>" +
+							"<td>" + esc(r.linked_customer || "") + "</td>" +
+							"<td>" + c360Chip(r.status) + "</td></tr>";
+					});
+					box.html(h + "</tbody></table></div>");
+					box.find(".aws-c360-pick").on("click", function () {
+						load360($(this).attr("data-name"));
+					});
+				}).catch(function (e) { $("#c360-results").html('<div class="aws-empty" style="color:#991b1b">' + esc(e.message || e) + "</div>"); });
+		}
+		$("#c360-q").on("input", function () {
+			clearTimeout(timer);
+			timer = setTimeout(search, 350);
+		});
+		$("#c360-q").on("keydown", function (e) { if (e.key === "Enter") { clearTimeout(timer); search(); } });
+		$("#c360-go").on("click", search);
+		search();
+	}
+
+	function load360(profile) {
+		var body = $("#c360-body");
+		body.html('<div class="aws-cc-card" style="color:#64748b">' + esc(tx("جارٍ تحميل ملف العميل…")) + "</div>");
+		callAPI("omnexa_customer_core.crm_workspace_api.get_customer_360", { customer_profile: profile })
+			.then(function (d) { render360(d); })
+			.catch(function (e) { body.html('<div class="aws-cc-card" style="color:#991b1b">' + esc(e.message || e) + "</div>"); });
+	}
+
+	function render360(d) {
+		var p = d.profile || {};
+		var t = d.totals || {};
+		var cur = (state.cc && state.cc.meta && state.cc.meta.currency) || "";
+		var html = "";
+
+		// header card
+		html += '<div class="aws-cc-card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px">' +
+			'<div><div style="font-size:18px;font-weight:800;color:#0f172a">' + esc(p.customer_name || p.name) +
+			' <span style="font-size:12px;color:#94a3b8;font-weight:600">' + esc(p.customer_code || "") + "</span></div>" +
+			'<div style="font-size:12px;color:#64748b;margin-top:4px">' +
+			[esc(statusText(p.customer_type)), esc(p.mobile_no || ""), esc(p.email || ""),
+			 p.customer_since ? esc(tx("عميل منذ") + " " + fmtDate(p.customer_since)) : ""].filter(Boolean).join(" · ") +
+			"</div></div>" +
+			'<div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap">' +
+			c360Chip(p.status) +
+			(p.risk_score !== null && p.risk_score !== undefined && p.risk_score !== "" ? '<span class="aws-chip ' + (flt0(p.risk_score) >= 70 ? "bad" : flt0(p.risk_score) >= 40 ? "warn" : "ok") + '">' + esc(L("مخاطر", "Risk")) + " " + esc(p.risk_score) + "</span>" : "") +
+			(p.linked_customer ? '<button class="btn btn-xs btn-default aws-c360-cust" data-name="' + esc(p.linked_customer) + '">' + esc(tx("فتح العميل")) + "</button>" : "") +
+			(p.party ? '<button class="btn btn-xs btn-default aws-c360-party" data-name="' + esc(p.party) + '">' + esc(tx("فتح الطرف")) + "</button>" : "") +
+			"</div></div>" +
+			'<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#475569">' +
+			"<span><b>" + esc(tx("هاتف")) + ":</b> " + esc(p.mobile_no || "—") + "</span>" +
+			"<span><b>" + esc(tx("بريد")) + ":</b> " + esc(p.email || "—") + "</span>" +
+			"<span><b>" + esc(tx("حد الائتمان")) + ":</b> " + c360Money(p.credit_limit) + (cur ? " " + esc(cur) : "") + "</span>" +
+			"<span><b>" + esc(tx("الرصيد المستحق")) + ":</b> " + c360Money(p.outstanding_balance) + (cur ? " " + esc(cur) : "") + "</span>" +
+			(p.preferred_language ? "<span><b>" + esc(tx("اللغة")) + ":</b> " + esc(p.preferred_language) + "</span>" : "") +
+			"</div></div>";
+
+		function flt0(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+
+		// KPI strip
+		var kpis = [
+			["إجمالي المفوتر", t.invoiced], ["المستحق", t.outstanding],
+			["قيمة الطلبات", t.orders], ["قيمة الفرص المفتوحة", t.open_opps_value],
+		];
+		html += '<div class="aws-cc-kpis" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">';
+		kpis.forEach(function (k) {
+			html += '<div class="aws-cc-card" style="padding:12px"><div class="aws-cc-label">' + esc(tx(k[0])) + '</div>' +
+				'<div style="font-size:17px;font-weight:800;color:#0f172a;margin-top:4px">' + c360Money(k[1]) + (cur ? '<small style="font-size:10px;color:#94a3b8"> ' + esc(cur) + "</small>" : "") + "</div></div>";
+		});
+		html += '<div class="aws-cc-card" style="padding:12px"><div class="aws-cc-label">' + esc(tx("رضا العميل")) + '</div>' +
+			'<div style="font-size:17px;font-weight:800;color:#d97706;margin-top:4px">' +
+			(d.satisfaction ? "★ " + esc(d.satisfaction) + " / 5" : "—") + "</div></div>" +
+			'<div class="aws-cc-card" style="padding:12px"><div class="aws-cc-label">' + esc(tx("متابعات / حالات مفتوحة")) + '</div>' +
+			'<div style="font-size:17px;font-weight:800;color:#0f172a;margin-top:4px">' +
+			esc(t.open_followups) + " / " + esc(t.open_cases) + "</div></div>" +
+			"</div>";
+
+		// documents
+		var docs = d.documents || {};
+		var docTables = "";
+		docTables += c360Table(tx("فواتير المبيعات"), "file-text-o", "#2563eb", docs.invoices, [
+			{ key: "name", label: tx("الفاتورة"), html: true, raw: function (r) { return '<b>' + esc(r.name) + "</b>"; } },
+			{ key: "posting_date", label: tx("التاريخ") },
+			{ key: "grand_total", label: tx("الإجمالي"), raw: function (r) { return c360Money(r.grand_total); } },
+			{ key: "outstanding_amount", label: tx("المستحق"), raw: function (r) { return c360Money(r.outstanding_amount); } },
+			{ key: "status", label: tx("الحالة"), raw: function (r) { return c360Chip(r.status); } },
+		], "Sales Invoice");
+		docTables += c360Table(tx("أوامر البيع"), "shopping-cart", "#059669", docs.sales_orders, [
+			{ key: "name", label: tx("الأمر") },
+			{ key: "transaction_date", label: tx("التاريخ") },
+			{ key: "grand_total", label: tx("الإجمالي"), raw: function (r) { return c360Money(r.grand_total); } },
+			{ key: "status", label: tx("الحالة"), raw: function (r) { return c360Chip(r.status); } },
+		], "Sales Order");
+		docTables += c360Table(tx("عروض الأسعار"), "file-o", "#7c3aed", docs.quotations, [
+			{ key: "name", label: tx("العرض") },
+			{ key: "transaction_date", label: tx("التاريخ") },
+			{ key: "grand_total", label: tx("الإجمالي"), raw: function (r) { return c360Money(r.grand_total); } },
+			{ key: "status", label: tx("الحالة"), raw: function (r) { return c360Chip(r.status); } },
+		], "Quotation");
+		if (docTables) html += '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-money"></i> ' + esc(tx("المستندات التجارية")) + '</h4><div class="aws-cc-grid2">' + docTables + "</div></div>";
+
+		// opportunities
+		html += '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-handshake-o"></i> ' + esc(tx("الفرص")) + "</h4>" +
+			'<div class="aws-cc-grid2">' +
+			c360Table(tx("الفرص البيعية"), "handshake-o", "#2563eb", d.opportunities, [
+				{ key: "name", label: tx("الفرصة") },
+				{ key: "stage", label: tx("المرحلة"), raw: function (r) { return c360Chip(r.stage); } },
+				{ key: "deal_value", label: tx("القيمة"), raw: function (r) { return c360Money(r.deal_value); } },
+				{ key: "expected_closing_date", label: tx("الإغلاق المتوقع") },
+			], "CRM Opportunity") +
+			c360Table(tx("العملاء المحتملون"), "user-plus", "#d97706", d.leads, [
+				{ key: "name", label: tx("العميل المحتمل") },
+				{ key: "lead_status", label: tx("الحالة"), raw: function (r) { return c360Chip(r.lead_status); } },
+				{ key: "lead_source", label: tx("المصدر") },
+				{ key: "expected_deal_value", label: tx("القيمة المتوقعة"), raw: function (r) { return c360Money(r.expected_deal_value); } },
+			], "CRM Lead") +
+			"</div></div>";
+
+		// activity: interactions + follow ups + cases + feedback
+		var acts = (d.interactions || []).map(function (r) { return { kind: "interaction", r: r, dt: r.interaction_date }; })
+			.concat((d.follow_ups || []).map(function (r) { return { kind: "followup", r: r, dt: r.due_date }; }));
+		acts.sort(function (a, b) { return String(b.dt || "").localeCompare(String(a.dt || "")); });
+		var actHtml = '<div class="aws-cc-card"><div class="aws-timeline">';
+		if (!acts.length) actHtml += '<div class="aws-empty" style="border:none">' + esc(tx("لا توجد بيانات")) + "</div>";
+		acts.slice(0, 20).forEach(function (a) {
+			var k = KIND_TX[a.kind] || KIND_TX.interaction;
+			var r = a.r;
+			var title = a.kind === "interaction" ? (r.subject || r.channel) : (r.subject || r.follow_up_type);
+			var sub = a.kind === "interaction"
+				? [channelText(r.channel), r.direction ? statusText(r.direction) : "", fmtDate(a.dt)].filter(Boolean).join(" · ")
+				: [channelText(r.follow_up_type), statusText(r.status), fmtDate(a.dt)].filter(Boolean).join(" · ");
+			actHtml += '<div class="aws-tl-item" data-kind="' + a.kind + '" data-name="' + esc(r.name) + '" data-dt="' + esc(a.kind === "interaction" ? "CRM Interaction Log" : "Customer Follow Up") + '">' +
+				'<span class="tl-kind">' + esc(L(k.ar, k.en)) + "</span><b>" + esc(title || "—") + "</b><div class=\"tl-meta\">" + esc(sub) + "</div></div>";
+		});
+		actHtml += "</div></div>";
+
+		var casesFb = '<div class="aws-cc-grid2">' +
+			c360Table(tx("حالات الخدمة"), "ticket", "#dc2626", d.cases, [
+				{ key: "name", label: tx("الحالة") },
+				{ key: "title", label: tx("العنوان") },
+				{ key: "priority", label: tx("الأولوية"), raw: function (r) { return c360Chip(r.priority); } },
+				{ key: "status", label: tx("الحالة"), raw: function (r) { return c360Chip(r.status); } },
+			], "CRM Case Ticket") +
+			c360Table(tx("تقييمات العميل"), "star-half-o", "#d97706", d.feedback, [
+				{ key: "name", label: "#" },
+				{ key: "rating", label: tx("التقييم"), raw: function (r) { return "★ " + esc(r.rating || "—"); } },
+				{ key: "channel", label: tx("القناة") },
+				{ key: "feedback_date", label: tx("التاريخ") },
+				{ key: "status", label: tx("الحالة"), raw: function (r) { return c360Chip(r.status); } },
+			], "Customer Feedback") +
+			"</div>";
+
+		html += '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-clock-o"></i> ' + esc(tx("سجل النشاط والمتابعات")) + '</h4><div class="aws-cc-grid2">' + actHtml + casesFb + "</div></div>";
+
+		if (d.files && d.files.length) {
+			var fh = '<div class="aws-cc-section"><h4 class="aws-cc-secttl"><i class="fa fa-paperclip"></i> ' + esc(tx("المرفقات")) + '</h4><div class="aws-cc-card" style="display:flex;gap:8px;flex-wrap:wrap">';
+			d.files.forEach(function (f) {
+				fh += '<a class="btn btn-xs btn-default" target="_blank" href="' + esc(f.file_url) + '"><i class="fa fa-file"></i> ' + esc(f.file_name || f.name) + "</a>";
+			});
+			html += fh + "</div></div>";
+		}
+		if (!(d.opportunities || []).length && !(d.interactions || []).length && !(docs.invoices || []).length) {
+			html += '<div class="aws-cc-card aws-empty">' + esc(L("لا توجد بيانات نشاط مسجلة لهذا العميل بعد.", "No activity recorded for this customer yet.")) + "</div>";
+		}
+		html += "</div>";
+		$("#c360-body").html(html);
+
+		$("#c360-body").find(".aws-c360-row").on("click", function () {
+			var dt = $(this).attr("data-dt"), nm = $(this).attr("data-name");
+			if (dt && nm) openDoc(dt, nm);
+		});
+		$("#c360-body").find(".aws-tl-item").on("click", function () {
+			var dt = $(this).attr("data-dt"), nm = $(this).attr("data-name");
+			if (dt && nm) openDoc(dt, nm);
+		});
+		$("#c360-body").find(".aws-c360-cust").on("click", function (e) {
+			e.stopPropagation();
+			var cust = $(this).attr("data-name");
+			callAPI("frappe.client.get", { doctype: "Customer", name: cust })
+				.then(function () { frappe.set_route("Form", "Customer", cust); });
+		});
+		$("#c360-body").find(".aws-c360-party").on("click", function (e) {
+			e.stopPropagation();
+			frappe.set_route("Form", "Party", $(this).attr("data-name"));
 		});
 	}
 
