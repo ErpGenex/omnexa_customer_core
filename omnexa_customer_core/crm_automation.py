@@ -122,6 +122,46 @@ _PIPELINE_COLUMNS = [
 	("Lost", "Red"),
 ]
 
+_DEFAULT_STAGES = [
+	# (stage_name, order, stage_type, default_probability, kanban_indicator)
+	("Prospect", 1, "Open", 10, "Blue"),
+	("Qualified", 2, "Open", 25, "Cyan"),
+	("Proposal", 3, "Open", 50, "Light Blue"),
+	("Negotiation", 4, "Open", 75, "Orange"),
+	("Won", 5, "Won", 100, "Green"),
+	("Lost", 6, "Lost", 0, "Red"),
+]
+
+
+def _ensure_default_pipeline() -> bool:
+	"""Seed the default sales pipeline and its stages. Returns True if created."""
+	created = False
+	if not frappe.db.exists("CRM Pipeline", "Default Sales Pipeline"):
+		frappe.get_doc(
+			{
+				"doctype": "CRM Pipeline",
+				"pipeline_name": "Default Sales Pipeline",
+				"is_default": 1,
+			}
+		).insert(ignore_permissions=True)
+		created = True
+
+	for name, order, stage_type, probability, _indicator in _DEFAULT_STAGES:
+		if not frappe.db.exists("CRM Pipeline Stage", name):
+			frappe.get_doc(
+				{
+					"doctype": "CRM Pipeline Stage",
+					"stage_name": name,
+					"pipeline": "Default Sales Pipeline",
+					"stage_order": order,
+					"stage_type": stage_type,
+					"default_probability": probability,
+					"is_active": 1,
+				}
+			).insert(ignore_permissions=True)
+			created = True
+	return created
+
 
 def ensure_crm_pipeline_views() -> dict:
 	"""Idempotently create the CRM Opportunity kanban board and calendar view.
@@ -130,6 +170,8 @@ def ensure_crm_pipeline_views() -> dict:
 	views without manual setup.
 	"""
 	created = []
+	if _ensure_default_pipeline():
+		created.append("pipeline")
 
 	if not frappe.db.exists("Kanban Board", "CRM Opportunity Pipeline"):
 		frappe.get_doc(

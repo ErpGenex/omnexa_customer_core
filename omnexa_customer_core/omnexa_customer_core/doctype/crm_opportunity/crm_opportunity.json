@@ -118,10 +118,10 @@
   {
    "default": "Prospect",
    "fieldname": "stage",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Stage",
-   "options": "Prospect\nQualified\nProposal\nNegotiation\nWon\nLost",
+   "options": "CRM Pipeline Stage",
    "reqd": 1,
    "idx": 12
   },
