@@ -149,3 +149,77 @@ class TestIndexSanity(FrappeTestCase):
 			for idx in (meta.get("_indexes") or []):
 				for f in idx:
 					self.assertIn(f, fieldnames, f"{dt}: index on missing field {f}")
+
+
+class TestLeadScoring(FrappeTestCase):
+	"""Wave E — rule-based lead scoring engine."""
+
+	def setUp(self):
+		super().setUp()
+		clear_privileged_view_context()
+		self.company = frappe.db.get_value("Company", {}, "name", order_by="creation asc")
+		if not self.company:
+			self.skipTest("No company")
+		self.branch = frappe.db.get_value(
+			"Branch", {"company": self.company, "status": "Active"}, "name",
+			order_by="creation asc")
+		if not self.branch:
+			self.skipTest("No branch")
+
+	def _make_lead(self, **kw):
+		lead = frappe.new_doc("CRM Lead")
+		lead.company = self.company
+		lead.branch = self.branch
+		lead.lead_name = f"ScoreTest {frappe.generate_hash(length=6)}"
+		for k, v in kw.items():
+			setattr(lead, k, v)
+		lead.insert(ignore_permissions=True)
+		return lead
+
+	def test_scoring_rules_apply_and_clamp(self):
+		frappe.set_user("Administrator")
+		if not frappe.db.exists("CRM Lead Score Rule", {"rule_name": "WaveE Source Bonus"}):
+			r = frappe.new_doc("CRM Lead Score Rule")
+			r.rule_name = "WaveE Source Bonus"
+			r.fieldname = "lead_source"
+			r.operator = "Equals"
+			r.value = "Website"
+			r.points = 40
+			r.priority = 1
+			r.insert(ignore_permissions=True)
+		if not frappe.db.exists("CRM Lead Score Rule", {"rule_name": "WaveE Value Bonus"}):
+			r2 = frappe.new_doc("CRM Lead Score Rule")
+			r2.rule_name = "WaveE Value Bonus"
+			r2.fieldname = "expected_deal_value"
+			r2.operator = "Greater Than"
+			r2.value = "10000"
+			r2.points = 80  # pushes total over 100 -> must clamp
+			r2.priority = 2
+			r2.insert(ignore_permissions=True)
+		frappe.db.commit()
+
+		lead = self._make_lead(lead_source="Website", expected_deal_value=50000)
+		self.assertEqual(lead.lead_score, 100)  # 40+80 clamped
+		self.assertTrue(lead.score_breakdown)
+
+		lead2 = self._make_lead(lead_source="Referral", expected_deal_value=100)
+		self.assertEqual(lead2.lead_score, 0)
+
+	def test_manual_score_lock_respected(self):
+		frappe.set_user("Administrator")
+		lead = self._make_lead(lead_source="Website", score_locked=1, lead_score=55)
+		# locked: engine must not overwrite the manual score
+		lead.reload()
+		self.assertTrue(lead.score_locked)
+		self.assertEqual(lead.lead_score, 55)
+
+	def test_score_rule_rejects_bad_field(self):
+		frappe.set_user("Administrator")
+		r = frappe.new_doc("CRM Lead Score Rule")
+		r.rule_name = "Bad Field Rule"
+		r.fieldname = "nonexistent_field_xyz"
+		r.operator = "Equals"
+		r.value = "x"
+		r.points = 5
+		with self.assertRaises(frappe.ValidationError):
+			r.insert(ignore_permissions=True)

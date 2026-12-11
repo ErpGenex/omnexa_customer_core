@@ -133,7 +133,8 @@ permission_query_conditions = {
 	"CRM Pipeline": "omnexa_customer_core.permissions.crm_pipeline_query_conditions",
 	"CRM Pipeline Stage": "omnexa_customer_core.permissions.crm_pipeline_stage_query_conditions",
 	"CRM Automation Rule": "omnexa_customer_core.permissions.crm_automation_rule_query_conditions",
-	"CRM Automation Log": "omnexa_customer_core.permissions.crm_automation_log_query_conditions"
+	"CRM Automation Log": "omnexa_customer_core.permissions.crm_automation_log_query_conditions",
+	"CRM Lead Score Rule": "omnexa_customer_core.permissions.crm_lead_score_rule_query_conditions"
 	}
 
 # DocType Class

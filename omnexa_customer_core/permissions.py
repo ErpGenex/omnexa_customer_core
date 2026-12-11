@@ -81,3 +81,7 @@ def crm_automation_rule_query_conditions(user=None):
 
 def crm_automation_log_query_conditions(user=None):
 	return _get_query_for_table("CRM Automation Log", user)
+
+
+def crm_lead_score_rule_query_conditions(user=None):
+	return _get_query_for_table("CRM Lead Score Rule", user)

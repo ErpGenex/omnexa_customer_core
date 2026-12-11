@@ -1,0 +1,50 @@
+{
+ "actions": [],
+ "autoname": "format:SCR-{YYYY}-{#####}",
+ "creation": "2026-12-14 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "rule_name",
+  "fieldname",
+  "operator",
+  "value",
+  "points",
+  "priority",
+  "is_active",
+  "company",
+  "branch",
+  "activity",
+  "description"
+ ],
+ "fields": [
+  {"fieldname": "rule_name", "fieldtype": "Data", "in_list_view": 1, "label": "Rule Name", "reqd": 1},
+  {"fieldname": "fieldname", "fieldtype": "Data", "in_list_view": 1, "label": "Lead Field", "reqd": 1, "description": "Field on CRM Lead, e.g. lead_source, expected_deal_value, industry_segment"},
+  {"fieldname": "operator", "fieldtype": "Select", "in_list_view": 1, "label": "Operator", "options": "Equals\nNot Equals\nContains\nNot Contains\nIs Set\nIs Not Set\nGreater Than\nLess Than", "reqd": 1},
+  {"fieldname": "value", "fieldtype": "Data", "label": "Value"},
+  {"fieldname": "points", "fieldtype": "Int", "in_list_view": 1, "label": "Points", "reqd": 1, "description": "Positive or negative; final score clamped to 0-100"},
+  {"default": "0", "fieldname": "priority", "fieldtype": "Int", "label": "Priority", "description": "Lower runs first; deterministic ordering"},
+  {"default": "1", "fieldname": "is_active", "fieldtype": "Check", "label": "Active"},
+  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company"},
+  {"fieldname": "branch", "fieldtype": "Link", "label": "Branch", "options": "Branch"},
+  {"fieldname": "activity", "fieldtype": "Link", "label": "Activity", "options": "Activity"},
+  {"fieldname": "description", "fieldtype": "Small Text", "label": "Description"}
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnexa Customer Core",
+ "name": "CRM Lead Score Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"create": 1, "delete": 0, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "Sales Manager", "share": 0, "write": 1},
+  {"create": 0, "delete": 0, "email": 0, "export": 0, "print": 1, "read": 1, "report": 1, "role": "Sales User", "share": 0, "write": 0}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "_indexes": [["is_active", "priority"], ["company", "branch"]]
+}

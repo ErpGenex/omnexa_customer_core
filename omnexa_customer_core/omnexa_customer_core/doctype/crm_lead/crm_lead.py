@@ -11,8 +11,15 @@ class CRMLead(Document):
 	def validate(self):
 		self._auto_assign()
 		self._validate_branch_company_match()
+		self._apply_lead_score()
 		self._validate_score()
 		self._warn_duplicate()
+
+	def _apply_lead_score(self):
+		"""Rule-based auto scoring; skipped when score_locked is set."""
+		from omnexa_customer_core.crm_scoring import apply_score
+
+		apply_score(self)
 
 	def _auto_assign(self):
 		"""Fill assigned_to from sales team / territory when left empty.
