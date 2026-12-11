@@ -34,14 +34,18 @@ def execute(filters=None):
 	conditions, params = _scope_conditions(filters)
 	where = " AND ".join(conditions) if conditions else "1=1"
 
-	# Open pipeline bucketed by expected closing month
+	# Open pipeline bucketed by expected closing month.
+	# Commit = Negotiation-stage deals at full value (highest confidence);
+	# Best-case = entire open pipeline (everything could close).
 	open_rows = frappe.db.sql(
 		f"""
 		SELECT
 			DATE_FORMAT(expected_closing_date, '%%Y-%%m') AS period_month,
 			COUNT(*) AS open_count,
 			COALESCE(SUM(deal_value), 0) AS pipeline_value,
-			COALESCE(SUM(weighted_value), 0) AS weighted_value
+			COALESCE(SUM(weighted_value), 0) AS weighted_value,
+			SUM(CASE WHEN stage = 'Negotiation' THEN 1 ELSE 0 END) AS commit_count,
+			COALESCE(SUM(CASE WHEN stage = 'Negotiation' THEN deal_value ELSE 0 END), 0) AS commit_value
 		FROM `tabCRM Opportunity`
 		WHERE {where}
 		  AND status = 'Open'
@@ -97,6 +101,8 @@ def execute(filters=None):
 			"open_count": o.get("open_count") or 0,
 			"pipeline_value": o.get("pipeline_value") or 0,
 			"weighted_value": o.get("weighted_value") or 0,
+			"commit_count": o.get("commit_count") or 0,
+			"commit_value": o.get("commit_value") or 0,
 			"won_count": w.get("won_count") or 0,
 			"won_value": w.get("won_value") or 0,
 			"lost_count": w.get("lost_count") or 0,
@@ -111,7 +117,9 @@ def _columns():
 	return [
 		{"label": _("Month"), "fieldname": "period_month", "fieldtype": "Data", "width": 100},
 		{"label": _("Open Deals"), "fieldname": "open_count", "fieldtype": "Int", "width": 100},
-		{"label": _("Pipeline Value"), "fieldname": "pipeline_value", "fieldtype": "Currency", "width": 130},
+		{"label": _("Best-Case Value"), "fieldname": "pipeline_value", "fieldtype": "Currency", "width": 130},
+		{"label": _("Commit Deals"), "fieldname": "commit_count", "fieldtype": "Int", "width": 100},
+		{"label": _("Commit Value"), "fieldname": "commit_value", "fieldtype": "Currency", "width": 120},
 		{"label": _("Weighted Forecast"), "fieldname": "weighted_value", "fieldtype": "Currency", "width": 130},
 		{"label": _("Won"), "fieldname": "won_count", "fieldtype": "Int", "width": 80},
 		{"label": _("Won Value"), "fieldname": "won_value", "fieldtype": "Currency", "width": 120},
