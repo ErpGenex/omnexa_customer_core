@@ -9,9 +9,39 @@ from frappe.utils import flt
 
 class CRMLead(Document):
 	def validate(self):
+		self._auto_assign()
 		self._validate_branch_company_match()
 		self._validate_score()
 		self._warn_duplicate()
+
+	def _auto_assign(self):
+		"""Fill assigned_to from sales team / territory when left empty.
+
+		Priority: sales team lead -> first team member -> territory manager.
+		"""
+		if self.assigned_to:
+			return
+		if not self.is_new() and not (
+			self.has_value_changed("sales_team") or self.has_value_changed("territory")
+		):
+			return
+		if self.sales_team:
+			team_lead = frappe.db.get_value("CRM Sales Team", self.sales_team, "team_lead")
+			if team_lead:
+				self.assigned_to = team_lead
+				return
+			member = frappe.db.get_value(
+				"CRM Sales Team Member",
+				{"parent": self.sales_team, "parenttype": "CRM Sales Team"},
+				"member",
+			)
+			if member:
+				self.assigned_to = member
+				return
+		if self.territory:
+			manager = frappe.db.get_value("CRM Sales Territory", self.territory, "manager")
+			if manager:
+				self.assigned_to = manager
 
 	def _warn_duplicate(self):
 		"""Non-blocking warning when another open lead shares mobile or email."""
