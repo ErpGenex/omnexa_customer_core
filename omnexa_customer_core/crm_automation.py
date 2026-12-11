@@ -222,3 +222,156 @@ def ensure_crm_pipeline_views() -> dict:
 	if created:
 		frappe.db.commit()
 	return {"created": created}
+
+
+# ---------------------------------------------------------------------------
+# Automation rules engine
+# ---------------------------------------------------------------------------
+
+_TRIGGER_DOCTYPES = {
+	"Lead Created": "CRM Lead",
+	"Opportunity Created": "CRM Opportunity",
+	"Opportunity Stage Changed": "CRM Opportunity",
+	"Case Created": "CRM Case Ticket",
+	"Feedback Created": "Customer Feedback",
+}
+
+_OWNER_FIELDS = {
+	"CRM Lead": ("assigned_to", "owner"),
+	"CRM Opportunity": ("opportunity_owner", "owner"),
+	"CRM Case Ticket": ("assigned_to", "owner"),
+	"Customer Feedback": ("feedback_owner", "owner"),
+	"Customer Follow Up": ("follow_up_owner", "owner"),
+}
+
+
+def _rule_matches_scope(rule: dict, doc) -> bool:
+	for field in ("company", "branch", "activity"):
+		rule_val = rule.get(field)
+		if rule_val and doc.get(field) != rule_val:
+			return False
+	cond_field = rule.get("condition_field")
+	if cond_field:
+		actual = doc.get(cond_field)
+		if str(actual or "") != str(rule.get("condition_value") or ""):
+			return False
+	return True
+
+
+def _render_template(text: str, doc) -> str:
+	"""Replace {field_name} placeholders with document values."""
+	out = text or ""
+	for field in doc.meta.get_valid_columns():
+		out = out.replace("{" + field + "}", str(doc.get(field) or ""))
+	return out
+
+
+def _execute_rule(rule: dict, doc, trigger_event: str) -> str:
+	if rule.action_type == "Create ToDo":
+		assignee = rule.get("assign_to")
+		if not assignee:
+			for f in _OWNER_FIELDS.get(doc.doctype, ("owner",)):
+				assignee = doc.get(f)
+				if assignee:
+					break
+		if not assignee:
+			return "skipped: no assignee"
+		description = _render_template(rule.todo_description, doc)
+		frappe.get_doc(
+			{
+				"doctype": "ToDo",
+				"allocated_to": assignee,
+				"reference_type": doc.doctype,
+				"reference_name": doc.name,
+				"description": f"[CRM Automation: {rule.rule_name}] {description}",
+				"date": nowdate(),
+				"status": "Open",
+			}
+		).insert(ignore_permissions=True)
+		return f"todo -> {assignee}"
+
+	if rule.action_type == "Set Field":
+		# db.set_value avoids recursion through validate hooks; guard against
+		# rules that would retrigger the same event (e.g. setting stage).
+		frappe.flags.crm_automation_setting = True
+		try:
+			frappe.db.set_value(doc.doctype, doc.name, rule.set_fieldname, rule.set_value)
+		finally:
+			frappe.flags.crm_automation_setting = False
+		return f"set {rule.set_fieldname} = {rule.set_value}"
+
+	return f"unknown action {rule.action_type}"
+
+
+def _log_execution(rule: dict, doc, trigger_event: str, result: str | None, error: str | None):
+	try:
+		frappe.get_doc(
+			{
+				"doctype": "CRM Automation Log",
+				"rule": rule.name,
+				"trigger_event": trigger_event,
+				"document_type": doc.doctype,
+				"document": doc.name,
+				"action_type": rule.action_type,
+				"result": result,
+				"error": error,
+				"executed_at": frappe.utils.now_datetime(),
+			}
+		).insert(ignore_permissions=True)
+	except Exception:
+		pass  # logging must never break the triggering document
+
+
+def run_automation_rules(trigger_event: str, doc) -> dict:
+	"""Fire all active CRM Automation Rules matching the trigger event.
+
+	Called from doc_events; each rule is isolated — failures are logged and
+	never abort the triggering document's save.
+	"""
+	doctype = _TRIGGER_DOCTYPES.get(trigger_event)
+	if not doctype or doc.doctype != doctype:
+		return {"fired": 0}
+	if getattr(frappe.flags, "crm_automation_setting", False):
+		return {"fired": 0}
+
+	rules = frappe.get_all(
+		"CRM Automation Rule",
+		filters={"is_active": 1, "trigger_event": trigger_event},
+		fields=["name", "rule_name", "action_type", "assign_to", "todo_description",
+				"set_fieldname", "set_value", "condition_field", "condition_value",
+				"company", "branch", "activity"],
+	)
+	fired = 0
+	for r in rules:
+		if not _rule_matches_scope(r, doc):
+			continue
+		try:
+			result = _execute_rule(r, doc, trigger_event)
+			_log_execution(r, doc, trigger_event, result=result, error=None)
+			fired += 1
+		except Exception as exc:
+			frappe.log_error(f"CRM automation rule {r.name} failed: {exc}")
+			_log_execution(r, doc, trigger_event, result=None, error=str(exc)[:500])
+	return {"fired": fired}
+
+
+def on_opportunity_update(doc, method=None):
+	"""doc_events on_update handler — fires stage-change rules only."""
+	if doc.has_value_changed("stage"):
+		run_automation_rules("Opportunity Stage Changed", doc)
+
+
+def on_lead_created(doc, method=None):
+	run_automation_rules("Lead Created", doc)
+
+
+def on_opportunity_created(doc, method=None):
+	run_automation_rules("Opportunity Created", doc)
+
+
+def on_case_created(doc, method=None):
+	run_automation_rules("Case Created", doc)
+
+
+def on_feedback_created(doc, method=None):
+	run_automation_rules("Feedback Created", doc)

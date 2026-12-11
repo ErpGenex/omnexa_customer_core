@@ -160,15 +160,18 @@ doc_events = {
 		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
 		"validate": [
 			"omnexa_customer_core.permissions.enforce_branch_access_for_doc",
-			"omnexa_customer_core.party_api.sync_party_link"]
-	},
+			"omnexa_customer_core.party_api.sync_party_link"],
+		"after_insert": "omnexa_customer_core.crm_automation.on_feedback_created"},
 	"CRM Lead": {
 		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
-		"validate": "omnexa_customer_core.permissions.enforce_branch_access_for_doc"
+		"validate": "omnexa_customer_core.permissions.enforce_branch_access_for_doc",
+		"after_insert": "omnexa_customer_core.crm_automation.on_lead_created",
 	},
 	"CRM Opportunity": {
 		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
-		"validate": "omnexa_customer_core.permissions.enforce_branch_access_for_doc"
+		"validate": "omnexa_customer_core.permissions.enforce_branch_access_for_doc",
+		"after_insert": "omnexa_customer_core.crm_automation.on_opportunity_created",
+		"on_update": "omnexa_customer_core.crm_automation.on_opportunity_update",
 	},
 	"CRM Interaction Log": {
 		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
@@ -176,8 +179,8 @@ doc_events = {
 	},
 	"CRM Case Ticket": {
 		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
-		"validate": "omnexa_customer_core.permissions.enforce_branch_access_for_doc"
-	},
+		"validate": "omnexa_customer_core.permissions.enforce_branch_access_for_doc",
+		"after_insert": "omnexa_customer_core.crm_automation.on_case_created"},
 	"CRM Campaign": {
 		"before_validate": "omnexa_customer_core.permissions.populate_company_branch_from_user_context",
 		"validate": "omnexa_customer_core.permissions.enforce_branch_access_for_doc"},
