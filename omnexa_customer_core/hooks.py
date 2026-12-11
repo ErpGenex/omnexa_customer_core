@@ -194,23 +194,11 @@ doc_events = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"omnexa_customer_core.tasks.all"
-# 	],
-# 	"daily": [
-# 		"omnexa_customer_core.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"omnexa_customer_core.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"omnexa_customer_core.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"omnexa_customer_core.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"daily": [
+		"omnexa_customer_core.crm_automation.daily_followup_alerts",
+	],
+}
 
 # Testing
 # -------
