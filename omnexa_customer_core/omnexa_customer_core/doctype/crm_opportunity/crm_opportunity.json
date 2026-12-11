@@ -164,6 +164,20 @@
    "idx": 17
   },
   {
+   "fieldname": "sales_team",
+   "fieldtype": "Link",
+   "label": "Sales Team",
+   "options": "CRM Sales Team",
+   "idx": 17
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory",
+   "options": "CRM Sales Territory",
+   "idx": 17
+  },
+  {
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes",

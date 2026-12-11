@@ -212,6 +212,20 @@
    "idx": 26
   },
   {
+   "fieldname": "sales_team",
+   "fieldtype": "Link",
+   "label": "Sales Team",
+   "options": "CRM Sales Team",
+   "idx": 26
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory",
+   "options": "CRM Sales Territory",
+   "idx": 26
+  },
+  {
    "fieldname": "followup_section",
    "fieldtype": "Section Break",
    "label": "Follow-up",
