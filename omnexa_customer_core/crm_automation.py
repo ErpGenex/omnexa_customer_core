@@ -111,3 +111,72 @@ def daily_followup_alerts() -> dict:
 
 	frappe.db.commit()
 	return {"todos_created": created, "leads": len(leads), "followups": len(followups), "opportunities": len(opps)}
+
+
+_PIPELINE_COLUMNS = [
+	("Prospect", "Blue"),
+	("Qualified", "Cyan"),
+	("Proposal", "Light Blue"),
+	("Negotiation", "Orange"),
+	("Won", "Green"),
+	("Lost", "Red"),
+]
+
+
+def ensure_crm_pipeline_views() -> dict:
+	"""Idempotently create the CRM Opportunity kanban board and calendar view.
+
+	Runs from the after_migrate hook so every server gets the same pipeline
+	views without manual setup.
+	"""
+	created = []
+
+	if not frappe.db.exists("Kanban Board", "CRM Opportunity Pipeline"):
+		frappe.get_doc(
+			{
+				"doctype": "Kanban Board",
+				"kanban_board_name": "CRM Opportunity Pipeline",
+				"reference_doctype": "CRM Opportunity",
+				"field_name": "stage",
+				"columns": [
+					{
+						"column_name": name,
+						"status": "Active",
+						"indicator": indicator,
+						"order": str(idx),
+					}
+					for idx, (name, indicator) in enumerate(_PIPELINE_COLUMNS)
+				],
+				"fields": frappe.as_json(
+					[
+						"opportunity_title",
+						"deal_value",
+						"expected_closing_date",
+						"probability_percent",
+						"customer_profile",
+						"opportunity_owner",
+					]
+				),
+				"show_labels": 1,
+				"private": 0,
+			}
+		).insert(ignore_permissions=True)
+		created.append("kanban")
+
+	if not frappe.db.exists("Calendar View", "CRM Opportunity Calendar"):
+		frappe.get_doc(
+			{
+				"doctype": "Calendar View",
+				"name": "CRM Opportunity Calendar",
+				"reference_doctype": "CRM Opportunity",
+				"subject_field": "opportunity_title",
+				"start_date_field": "expected_closing_date",
+				"end_date_field": "next_action_date",
+				"all_day": 1,
+			}
+		).insert(ignore_permissions=True)
+		created.append("calendar")
+
+	if created:
+		frappe.db.commit()
+	return {"created": created}

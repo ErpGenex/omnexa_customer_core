@@ -85,6 +85,7 @@ app_include_js = [
 
 before_install = "omnexa_customer_core.install.enforce_supported_frappe_version"
 before_migrate = "omnexa_customer_core.install.enforce_supported_frappe_version"
+after_migrate = ["omnexa_customer_core.crm_automation.ensure_crm_pipeline_views"]
 
 # Uninstallation
 # ------------
