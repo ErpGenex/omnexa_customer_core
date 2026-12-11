@@ -102,5 +102,17 @@
  "sort_field": "executed_at",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 0
+ "track_changes": 0,
+ "_indexes": [
+  [
+   "rule"
+  ],
+  [
+   "document_type",
+   "document"
+  ],
+  [
+   "executed_at"
+  ]
+ ]
 }

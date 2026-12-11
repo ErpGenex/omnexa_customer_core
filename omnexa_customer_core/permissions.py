@@ -49,3 +49,35 @@ def crm_case_ticket_query_conditions(user=None):
 def crm_campaign_query_conditions(user=None):
 	return _get_query_for_table("CRM Campaign", user)
 
+
+
+def crm_sales_team_query_conditions(user=None):
+	return _get_query_for_table("CRM Sales Team", user)
+
+
+def crm_sales_territory_query_conditions(user=None):
+	return _get_query_for_table("CRM Sales Territory", user)
+
+
+def crm_sales_target_query_conditions(user=None):
+	return _get_query_for_table("CRM Sales Target", user)
+
+
+def crm_commission_rule_query_conditions(user=None):
+	return _get_query_for_table("CRM Commission Rule", user)
+
+
+def crm_pipeline_query_conditions(user=None):
+	return _get_query_for_table("CRM Pipeline", user)
+
+
+def crm_pipeline_stage_query_conditions(user=None):
+	return _get_query_for_table("CRM Pipeline Stage", user)
+
+
+def crm_automation_rule_query_conditions(user=None):
+	return _get_query_for_table("CRM Automation Rule", user)
+
+
+def crm_automation_log_query_conditions(user=None):
+	return _get_query_for_table("CRM Automation Log", user)

@@ -125,7 +125,15 @@ permission_query_conditions = {
 	"CRM Opportunity": "omnexa_customer_core.permissions.crm_opportunity_query_conditions",
 	"CRM Interaction Log": "omnexa_customer_core.permissions.crm_interaction_log_query_conditions",
 	"CRM Case Ticket": "omnexa_customer_core.permissions.crm_case_ticket_query_conditions",
-	"CRM Campaign": "omnexa_customer_core.permissions.crm_campaign_query_conditions"
+	"CRM Campaign": "omnexa_customer_core.permissions.crm_campaign_query_conditions",
+	"CRM Sales Team": "omnexa_customer_core.permissions.crm_sales_team_query_conditions",
+	"CRM Sales Territory": "omnexa_customer_core.permissions.crm_sales_territory_query_conditions",
+	"CRM Sales Target": "omnexa_customer_core.permissions.crm_sales_target_query_conditions",
+	"CRM Commission Rule": "omnexa_customer_core.permissions.crm_commission_rule_query_conditions",
+	"CRM Pipeline": "omnexa_customer_core.permissions.crm_pipeline_query_conditions",
+	"CRM Pipeline Stage": "omnexa_customer_core.permissions.crm_pipeline_stage_query_conditions",
+	"CRM Automation Rule": "omnexa_customer_core.permissions.crm_automation_rule_query_conditions",
+	"CRM Automation Log": "omnexa_customer_core.permissions.crm_automation_log_query_conditions"
 	}
 
 # DocType Class

@@ -139,5 +139,15 @@
  "sort_field": "stage_order",
  "sort_order": "ASC",
  "states": [],
- "track_changes": 1
+ "track_changes": 1,
+ "_indexes": [
+  [
+   "pipeline",
+   "stage_order"
+  ],
+  [
+   "pipeline",
+   "stage_type"
+  ]
+ ]
 }

@@ -138,5 +138,21 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1
+ "track_changes": 1,
+ "_indexes": [
+  [
+   "user",
+   "period_year",
+   "period_month"
+  ],
+  [
+   "sales_team",
+   "period_year",
+   "period_month"
+  ],
+  [
+   "company",
+   "period_year"
+  ]
+ ]
 }

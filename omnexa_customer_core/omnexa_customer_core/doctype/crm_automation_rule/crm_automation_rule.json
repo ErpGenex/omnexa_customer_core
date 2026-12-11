@@ -172,5 +172,11 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1
+ "track_changes": 1,
+ "_indexes": [
+  [
+   "is_active",
+   "trigger_event"
+  ]
+ ]
 }
