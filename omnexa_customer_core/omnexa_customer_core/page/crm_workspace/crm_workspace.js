@@ -497,7 +497,7 @@ frappe.pages["crm-workspace"].on_page_load = function (wrapper) {
 			delta = '<span class="aws-kpi-delta ' + cls + '">' + arrow + Math.abs(k.delta).toFixed(1) + "%</span>";
 		}
 		return (
-			'<div class="aws-cc-card aws-kpi" data-target="' + esc(k.target || "") + '" title="' + esc(m.tooltip || "") + '">' +
+			'<div class="aws-cc-card aws-kpi" data-target="' + esc(k.target || "") + '" title="' + esc(m.tooltip || "") + '" tabindex="0" role="button" aria-label="' + esc(m.label) + '">' +
 			'<div class="aws-kpi-ic" style="--kc:' + kpiToneColor(m.tone) + '"><i class="fa fa-' + m.icon + '"></i></div>' +
 			'<div style="min-width:0">' +
 			'<div class="aws-cc-label">' + esc(m.label) + ' <i class="fa fa-info-circle"></i></div>' +
@@ -786,7 +786,7 @@ frappe.pages["crm-workspace"].on_page_load = function (wrapper) {
 		var opts = options.map(function (o) {
 			return '<option value="' + esc(o.value) + '"' + (String(o.value) === String(current || "") ? " selected" : "") + ">" + esc(o.label) + "</option>";
 		}).join("");
-		return '<select id="' + id + '" class="form-control input-sm" title="' + esc(label) + '">' + opts + "</select>";
+		return '<select id="' + id + '" class="form-control input-sm" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + opts + "</select>";
 	}
 
 	function bindCC(data) {
@@ -795,6 +795,15 @@ frappe.pages["crm-workspace"].on_page_load = function (wrapper) {
 		content.find(".aws-kpi").on("click", function () {
 			var target = $(this).attr("data-target");
 			if (target) kpiTarget(target)();
+		});
+		// Keyboard access (WCAG 2.1.1): Enter/Space activates clickable cards & rows
+		var clickable = ".aws-kpi,.aws-tl-item,.aws-case-row,.aws-camp-row,.aws-opp-row,.aws-rep,.aws-qa";
+		content.find(clickable).attr("tabindex", "0");
+		content.on("keydown.crm_a11y", clickable, function (e) {
+			if (e.key === "Enter" || e.key === " ") {
+				e.preventDefault();
+				$(this).trigger("click");
+			}
 		});
 
 		content.find(".aws-alert-act").on("click", function () {
@@ -930,10 +939,10 @@ frappe.pages["crm-workspace"].on_page_load = function (wrapper) {
 			'<div class="aws-cc-sub">' + esc(L("البحث في ملفات العملاء المعروضة لك حسب صلاحياتك", "Search customer profiles visible to you")) + "</div></div></div>" +
 			'<div class="aws-cc-card" style="margin-bottom:14px"><div style="display:flex;gap:10px;align-items:center">' +
 			'<i class="fa fa-search" style="color:#94a3b8"></i>' +
-			'<input id="c360-q" class="form-control" style="max-width:420px" placeholder="' + esc(L("اسم العميل، الكود، أو العميل المرتبط…", "Customer name, code, or linked customer…")) + '"/>' +
+			'<input id="c360-q" type="search" class="form-control" style="max-width:420px" placeholder="' + esc(L("اسم العميل، الكود، أو العميل المرتبط…", "Customer name, code, or linked customer…")) + '" aria-label="' + esc(L("بحث في ملفات العملاء", "Search customer profiles")) + '"/>' +
 			'<button id="c360-go" class="btn btn-primary btn-sm">' + esc(tx("بحث")) + "</button></div>" +
-			'<div id="c360-results" style="margin-top:10px"></div></div>' +
-			'<div id="c360-body"></div></div>';
+			'<div id="c360-results" aria-live="polite" style="margin-top:10px"></div></div>' +
+			'<div id="c360-body" aria-live="polite"></div></div>';
 		content.html(html);
 
 		var timer = null;
@@ -945,7 +954,7 @@ frappe.pages["crm-workspace"].on_page_load = function (wrapper) {
 					if (!rows || !rows.length) { box.html('<div class="aws-empty" style="padding:10px">' + esc(tx("لا توجد بيانات")) + "</div>"); return; }
 					var h = '<div class="aws-tbl-wrap"><table class="aws-tbl"><tbody>';
 					rows.forEach(function (r) {
-						h += '<tr class="aws-c360-pick" data-name="' + esc(r.name) + '" style="cursor:pointer">' +
+						h += '<tr class="aws-c360-pick" data-name="' + esc(r.name) + '" tabindex="0" role="link" aria-label="' + esc(r.customer_name || r.name) + '" style="cursor:pointer">' +
 							"<td><b>" + esc(r.customer_name || r.name) + "</b></td>" +
 							"<td>" + esc(r.customer_code || "") + "</td>" +
 							"<td>" + esc(r.linked_customer || "") + "</td>" +
@@ -954,6 +963,9 @@ frappe.pages["crm-workspace"].on_page_load = function (wrapper) {
 					box.html(h + "</tbody></table></div>");
 					box.find(".aws-c360-pick").on("click", function () {
 						load360($(this).attr("data-name"));
+					});
+					box.find(".aws-c360-pick").on("keydown", function (e) {
+						if (e.key === "Enter") { e.preventDefault(); load360($(this).attr("data-name")); }
 					});
 				}).catch(function (e) { $("#c360-results").html('<div class="aws-empty" style="color:#991b1b">' + esc(e.message || e) + "</div>"); });
 		}
