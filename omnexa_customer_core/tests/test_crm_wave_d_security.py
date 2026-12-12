@@ -223,3 +223,54 @@ class TestLeadScoring(FrappeTestCase):
 		r.points = 5
 		with self.assertRaises(frappe.ValidationError):
 			r.insert(ignore_permissions=True)
+
+
+class TestCRMApprovalWorkflows(FrappeTestCase):
+	"""Wave F: the 3 CRM approval workflows are active on approval_status,
+	leaving the business status field untouched."""
+
+	WORKFLOWS = ["CRM Campaign Approval", "CRM Case Ticket Approval",
+				 "CRM Opportunity Approval"]
+	DOCTYPES = {"CRM Campaign Approval": "CRM Campaign",
+				"CRM Case Ticket Approval": "CRM Case Ticket",
+				"CRM Opportunity Approval": "CRM Opportunity"}
+
+	def test_workflows_active_on_approval_status(self):
+		for wn in self.WORKFLOWS:
+			w = frappe.db.get_value("Workflow", wn,
+								   ["document_type", "workflow_state_field",
+									"is_active"], as_dict=True)
+			self.assertEqual(w.document_type, self.DOCTYPES[wn])
+			self.assertEqual(w.workflow_state_field, "approval_status")
+			self.assertEqual(w.is_active, 1)
+
+	def test_approval_status_field_exists(self):
+		for dt in set(self.DOCTYPES.values()):
+			opts = frappe.db.get_value(
+				"Custom Field", {"dt": dt, "fieldname": "approval_status"},
+				"options")
+			self.assertIn("Pending Approval", opts or "")
+
+	def test_workflow_transition_flow(self):
+		"""Submit -> Pending Approval -> Approved on approval_status only."""
+		from frappe.model.workflow import get_transitions, apply_workflow
+		frappe.set_user("Administrator")
+		name = frappe.db.get_value("CRM Opportunity", {"approval_status": "Draft"},
+								   "name")
+		if not name:
+			self.skipTest("no draft-approval opportunity")
+		doc = frappe.get_doc("CRM Opportunity", name)
+		business_status = doc.status
+		transitions = get_transitions(doc)
+		self.assertTrue(any(t.action == "Submit for Approval"
+							for t in transitions))
+		apply_workflow(doc, "Submit for Approval")
+		doc.reload()
+		self.assertEqual(doc.approval_status, "Pending Approval")
+		self.assertEqual(doc.status, business_status)  # untouched
+		transitions = get_transitions(doc)
+		self.assertTrue(any(t.action == "Approve" for t in transitions))
+		apply_workflow(doc, "Approve")
+		doc.reload()
+		self.assertEqual(doc.approval_status, "Approved")
+		self.assertEqual(doc.status, business_status)
