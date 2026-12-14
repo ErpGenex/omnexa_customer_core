@@ -16,6 +16,8 @@
   "due_date",
   "follow_up_owner",
   "status",
+  "is_recurring",
+  "repeat_days",
   "outcome",
   "details",
   "supporting_attachment"
@@ -102,6 +104,17 @@
    "default": "Open",
    "in_list_view": 1,
    "reqd": 1
+  },
+  {
+   "fieldname": "is_recurring",
+   "fieldtype": "Check",
+   "label": "Recurring",
+   "default": "0"
+  },
+  {
+   "fieldname": "repeat_days",
+   "fieldtype": "Int",
+   "label": "Repeat Every (Days)"
   },
   {
    "fieldname": "outcome",

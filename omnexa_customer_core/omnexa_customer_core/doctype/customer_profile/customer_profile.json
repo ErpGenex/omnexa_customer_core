@@ -38,7 +38,12 @@
   "outstanding_balance",
   "status",
   "attachments_section",
-  "supporting_attachment"
+  "supporting_attachment",
+  "health_section",
+  "last_interaction_date",
+  "open_case_tickets",
+  "lifetime_revenue",
+  "health_score"
  ],
  "fields": [
   {
@@ -279,6 +284,37 @@
    "fetch_if_empty": 0,
    "collapsible": 0,
    "permlevel": 0
+  },
+  {
+   "fieldname": "health_section",
+   "fieldtype": "Section Break",
+   "label": "Health & Retention"
+  },
+  {
+   "fieldname": "last_interaction_date",
+   "fieldtype": "Date",
+   "label": "Last Interaction",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_case_tickets",
+   "fieldtype": "Int",
+   "label": "Open Case Tickets",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lifetime_revenue",
+   "fieldtype": "Currency",
+   "label": "Lifetime Revenue",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "health_score",
+   "fieldtype": "Percent",
+   "label": "Health Score (0-100)",
+   "read_only": 1,
+   "in_list_view": 1
   }
  ],
  "grid_page_length": 50,

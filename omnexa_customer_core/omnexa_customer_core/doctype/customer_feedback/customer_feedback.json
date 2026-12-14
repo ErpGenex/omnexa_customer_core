@@ -15,6 +15,7 @@
   "feedback_date",
   "column_break_1",
   "status",
+  "survey",
   "survey_type",
   "score",
   "case_ticket",
@@ -96,6 +97,12 @@
    "options": "New\nReviewed\nResolved",
    "default": "New",
    "in_list_view": 1
+  },
+  {
+   "fieldname": "survey",
+   "fieldtype": "Link",
+   "label": "Survey",
+   "options": "CRM Survey"
   },
   {
    "fieldname": "survey_type",
