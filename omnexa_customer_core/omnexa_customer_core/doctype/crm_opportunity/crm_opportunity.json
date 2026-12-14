@@ -152,7 +152,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Status",
-   "options": "Open\nWon\nLost",
+   "options": "Open\nWon\nOn Hold\nLost",
    "reqd": 1,
    "idx": 16
   },

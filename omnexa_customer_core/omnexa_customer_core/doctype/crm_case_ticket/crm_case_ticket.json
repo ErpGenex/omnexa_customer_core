@@ -28,6 +28,11 @@
   "case_category",
   "details",
   "case_owner",
+  "channel",
+  "first_responded_on",
+  "resolution_category",
+  "root_cause",
+  "satisfaction_rating",
   "attachments_section",
   "supporting_attachment"
  ],
@@ -173,6 +178,35 @@
   {
    "fieldname": "column_break_omnexa_2",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "label": "Channel",
+   "options": "Phone\nEmail\nPortal\nWalk-in\nIn Person\nSocial Media\nOther",
+   "default": "Portal"
+  },
+  {
+   "fieldname": "first_responded_on",
+   "fieldtype": "Datetime",
+   "label": "First Responded On"
+  },
+  {
+   "fieldname": "resolution_category",
+   "fieldtype": "Select",
+   "label": "Resolution Category",
+   "options": "\nFixed\nWorkaround\nDuplicate\nNot Reproducible\nCustomer Withdrew\nCancelled\nOther"
+  },
+  {
+   "fieldname": "root_cause",
+   "fieldtype": "Small Text",
+   "label": "Root Cause"
+  },
+  {
+   "fieldname": "satisfaction_rating",
+   "fieldtype": "Select",
+   "label": "Customer Satisfaction (1-5)",
+   "options": "1\n2\n3\n4\n5"
   },
   {
    "fieldname": "attachments_section",

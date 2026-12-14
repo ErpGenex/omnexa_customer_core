@@ -15,6 +15,9 @@
   "feedback_date",
   "column_break_1",
   "status",
+  "survey_type",
+  "score",
+  "case_ticket",
   "comments",
   "supporting_attachment"
  ],
@@ -93,6 +96,25 @@
    "options": "New\nReviewed\nResolved",
    "default": "New",
    "in_list_view": 1
+  },
+  {
+   "fieldname": "survey_type",
+   "fieldtype": "Select",
+   "label": "Survey Type",
+   "options": "General\nCSAT\nNPS\nCES\nComplaint Follow-up",
+   "default": "General",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Int",
+   "label": "Score (0-10 for NPS / 1-5 for CSAT)"
+  },
+  {
+   "fieldname": "case_ticket",
+   "fieldtype": "Link",
+   "label": "Related Case Ticket",
+   "options": "CRM Case Ticket"
   },
   {
    "fieldname": "comments",
