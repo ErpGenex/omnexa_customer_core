@@ -89,7 +89,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Channel",
-   "options": "Email\nSMS\nWhatsApp\nCall\nWeb Chat\nManual",
+   "options": "Email\nSMS\nWhatsApp\nCall\nMeeting\nFollow Up\nWeb Chat\nManual",
    "reqd": 1
   },
   {
