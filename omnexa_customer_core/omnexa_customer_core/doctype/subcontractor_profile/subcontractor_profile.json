@@ -318,5 +318,6 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "autoname": "format:SP-{YYYY}-{#####}"
+ "autoname": "format:SP-{YYYY}-{#####}",
+ "search_fields": "cr_number,trade_license_no,contact_name,main_trade"
 }
