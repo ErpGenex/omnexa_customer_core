@@ -13,7 +13,7 @@
  "documentation_url": "https://frappe.io/framework",
  "idx": 0,
  "is_complete": 0,
- "modified": "2026-12-14 08:11:39.468130",
+ "modified": "2026-12-15 11:15:06.378996",
  "modified_by": "Administrator",
  "module": "Omnexa Customer Core",
  "name": "ERPGENEX \u2014 CRM",
@@ -29,7 +29,7 @@
    "step": "ERPGENEX-WS-crm-03-customer_profile"
   },
   {
-   "step": "ERPGENEX-WS-crm-04-crm_interaction_log"
+   "step": "ERPGENEX-WS-crm-04-customer_follow_up"
   },
   {
    "step": "ERPGENEX-WS-crm-home"
