@@ -13,6 +13,7 @@ MASTER_LINKS = {
 	"nursery_student": ("Nursery Student", "طالب روضة"),
 	"company_partner": ("Company Partner", "شريك"),
 	"legal_client": ("Legal Client", "عميل قانوني"),
+	"healthcare_patient": ("Healthcare Patient", "مريض"),
 }
 
 INDUSTRY_PROFILE_DOCTYPES = [
